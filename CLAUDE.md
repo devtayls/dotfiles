@@ -58,7 +58,6 @@ Top-level directories (stow packages):
 - `git/` - Git configuration and global gitignore
 - `ghostty/` - Ghostty terminal emulator (current terminal)
 - `herdr-app/` - Herdr desktop app `settings.json` and `keys.json` (everything else in `~/.config/herdr-app/` is shipped or app state), plus theme scripts: `switch-theme.sh` (called by `theme` and nvim's theme sync) and `sync-themes.py` (rebuilds `~/.config/herdr-app/themes/*.json` from Ghostty's `switch-theme.sh` map; rerun after adding a theme there)
-- `karabiner/` - Karabiner-Elements keyboard customization
 - `mise/` - Mise version manager configuration
 - `dots/` - Custom dotfiles management script
 
