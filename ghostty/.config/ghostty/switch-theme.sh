@@ -17,6 +17,12 @@ map_theme() {
         "ember-soft") echo "$THEMES_DIR/ember-soft.conf" ;;
         "ember-light") echo "$THEMES_DIR/ember-light.conf" ;;
         "everforest") echo "Everforest Dark Hard" ;;
+        "everforest-dark-hard") echo "Everforest Dark Hard" ;;
+        "everforest-dark-medium") echo "Everforest Dark Med" ;;
+        "everforest-dark-soft") echo "Everforest Dark Soft" ;;
+        "everforest-light-hard") echo "Everforest Light Hard" ;;
+        "everforest-light-medium") echo "Everforest Light Med" ;;
+        "everforest-light-soft") echo "Everforest Light Soft" ;;
         "nightfox") echo "Nightfox" ;;
         "dayfox") echo "Dayfox" ;;
         "dawnfox") echo "Dawnfox" ;;
@@ -52,6 +58,12 @@ list_themes() {
     echo "  ember-soft -> $THEMES_DIR/ember-soft.conf (custom)"
     echo "  ember-light -> $THEMES_DIR/ember-light.conf (custom)"
     echo "  everforest -> Everforest Dark Hard"
+    echo "  everforest-dark-hard -> Everforest Dark Hard"
+    echo "  everforest-dark-medium -> Everforest Dark Med"
+    echo "  everforest-dark-soft -> Everforest Dark Soft"
+    echo "  everforest-light-hard -> Everforest Light Hard"
+    echo "  everforest-light-medium -> Everforest Light Med"
+    echo "  everforest-light-soft -> Everforest Light Soft"
     echo "  nightfox -> Nightfox"
     echo "  dayfox -> Dayfox"
     echo "  dawnfox -> Dawnfox"
