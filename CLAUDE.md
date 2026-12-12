@@ -17,6 +17,8 @@ Primary interface is **go-task** (`Taskfile.yml` at repo root). Run `task --list
 - `task status` - Report active dotfiles source
 - `task restore` - Restore live symlinks to `~/dotfiles` (undo `task test`)
 - `task test [-- <name>]` - Swap live symlinks to a worktree or path for testing
+- `task herdr-sync` - Sync Herdr app themes and terminal settings (font, opacity, padding, option-as-alt) from Ghostty config; only adds keys, never removes
+- `task herdr-sync:dry-run` - Preview what `herdr-sync` would change
 
 Standalone scripts in `dots/.local/bin/` (not surfaced via task):
 - `theme` - Switch terminal theme across nvim/tmux/ghostty/Herdr app

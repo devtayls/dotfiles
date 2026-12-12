@@ -17,7 +17,7 @@
   "sounds": {
     "enabled": true
   },
-  "font": "Monaco",
+  "font": "JetBrainsMono Nerd Font",
   "font_ligatures": false,
   "terminal_rtl": false,
   "terminal_line_height": 1.1,
@@ -25,5 +25,11 @@
   "terminal_scroll_speed": 1,
   "minimum_contrast": 1,
   "appearance": "dark",
-  "theme": "everforest-light"
+  "theme": "everforest-light",
+  "font_size": 13,
+  "font_weight": 600,
+  "terminal_opacity": 0.95,
+  "terminal_padding": 10,
+  "option_as_alt": "on",
+  "clipboard_write": true
 }

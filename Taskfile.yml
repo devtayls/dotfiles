@@ -29,6 +29,19 @@ tasks:
     cmds:
       - stow --no-folding */
 
+  herdr-sync:
+    desc: "Sync Herdr app themes and terminal settings from Ghostty config"
+    dir: '{{.DOTFILES_DIR}}/herdr-app/.config/herdr-app'
+    cmds:
+      - ./sync-themes.py {{.FLAGS}}
+      - ./sync-settings.sh {{.FLAGS}}
+
+  herdr-sync:dry-run:
+    desc: "Preview what herdr-sync would change without writing anything"
+    cmds:
+      - task: herdr-sync
+        vars: { FLAGS: --dry-run }
+
   edit:
     desc: "Open the Taskfile in $EDITOR"
     cmds:
