@@ -19,7 +19,7 @@ Primary interface is **go-task** (`Taskfile.yml` at repo root). Run `task --list
 - `task test [-- <name>]` - Swap live symlinks to a worktree or path for testing
 
 Standalone scripts in `dots/.local/bin/` (not surfaced via task):
-- `theme` - Switch terminal theme across nvim/tmux/kitty/ghostty/Herdr app
+- `theme` - Switch terminal theme across nvim/tmux/ghostty/Herdr app
 - `wt-clean` - Interactive fzf picker to prune stale `*__worktrees/` dirs
 - `dots-restore` / `dots-status` / `dots-test` - Underlying scripts wrapped by `task`; share state via `dots-common.sh`
 

@@ -21,7 +21,7 @@ return {
 				background = "soft",
 				transparent_background_level = 2,
 				on_highlights = function(hl, palette)
-					-- Clear backgrounds to let Kitty transparency show through
+					-- Clear backgrounds to let terminal transparency show through
 					hl.Normal = { fg = palette.fg, bg = "NONE" }
 					hl.NormalFloat = { fg = palette.fg, bg = "NONE" }
 					hl.SignColumn = { fg = palette.fg, bg = "NONE" }

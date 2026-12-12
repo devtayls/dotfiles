@@ -1,5 +1,5 @@
 #!/bin/bash
-# Switch terminal theme across nvim, tmux, kitty, and ghostty.
+# Switch terminal theme across nvim, tmux, ghostty, and the Herdr app.
 # Writes ~/.local/state/theme/current (shared source of truth) and
 # delegates per-tool updates to each tool's switch-theme.sh script.
 
@@ -9,7 +9,7 @@ usage() {
     cat <<EOF
 usage: theme [<name>|list|current]
 
-  theme <name>   switch theme in nvim, tmux, kitty, and ghostty
+  theme <name>   switch theme in nvim, tmux, ghostty, and the Herdr app
   theme          show current theme and usage
   theme current  print current theme name
   theme list     list available themes
@@ -42,7 +42,6 @@ case "${1:-}" in
 
         # Each tool's script updates its own running state
         ~/.config/tmux/switch-theme.sh "$NAME" >/dev/null 2>&1 || echo "  warn: tmux switch failed"
-        ~/.config/kitty/switch-theme.sh "$NAME" >/dev/null 2>&1 || echo "  warn: kitty switch failed"
         ~/.config/ghostty/switch-theme.sh "$NAME" >/dev/null 2>&1 || echo "  warn: ghostty switch failed"
         ~/.config/herdr-app/switch-theme.sh "$NAME" >/dev/null 2>&1 || echo "  warn: herdr switch failed"
 
