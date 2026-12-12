@@ -199,7 +199,7 @@ function ew() {
 }
 
 # Enable fzf for zsh
-eval "$(fzf --zsh)"
+[[ -t 0 ]] && eval "$(fzf --zsh)"
 
 # Bat configuration
 alias cat=bat
