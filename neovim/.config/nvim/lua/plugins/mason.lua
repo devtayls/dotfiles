@@ -9,7 +9,7 @@ return {
 
 			local package_list = {
 				-- LSPs
-				"elixir-ls",
+				"expert",
 			}
 
 			mason.setup({})
@@ -39,9 +39,6 @@ return {
 			"mason-org/mason.nvim",
 			"neovim/nvim-lspconfig",
 		},
-		opts = {
-			-- elixirls is installed but not auto-enabled; dexter is the active Elixir LSP.
-			automatic_enable = { exclude = { "elixirls" } },
-		},
+		opts = {},
 	},
 }

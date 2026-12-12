@@ -45,22 +45,6 @@ return {
 			})
 			vim.lsp.enable("terraformls")
 
-			-- Elixir — dexter owns everything. elixirls config kept as a fallback
-			-- if dexter regresses; re-enable via vim.lsp.enable("elixirls") and remove
-			-- "elixirls" from mason-lspconfig's automatic_enable.exclude list.
-			vim.lsp.config("elixirls", {
-				on_attach = attach,
-				capabilities = capabilities,
-				settings = {
-					elixirLS = {
-						dialyzerEnabled = false,
-						enableTestLenses = false,
-						fetchDeps = false,
-						signatureAfterComplete = true,
-					},
-				},
-			})
-
 			-- Lua
 			-- lsp_config docs have a much more involved config. If something is weird, maybe grab that config?
 			vim.lsp.config("lua_ls", {
@@ -164,18 +148,12 @@ return {
 			})
 			vim.lsp.enable("gopls")
 
-			-- Dexter - Primary Elixir LSP (elixirls stays for code actions / rename / signature)
-			vim.lsp.config("dexter", {
+			-- Expert - official Elixir LSP
+			vim.lsp.config("expert", {
 				on_attach = attach,
 				capabilities = capabilities,
-				cmd = { vim.fn.expand("~/.local/share/mise/shims/dexter"), "lsp" },
-				root_markers = { ".dexter.db", ".git", "mix.exs" },
-				filetypes = { "elixir", "eelixir", "heex" },
-				init_options = {
-					followDelegates = true, -- jump through defdelegate to target function
-				},
 			})
-			vim.lsp.enable("dexter")
+			vim.lsp.enable("expert")
 
 			return { on_attach = attach }
 		end,
