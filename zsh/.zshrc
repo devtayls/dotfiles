@@ -143,9 +143,6 @@ alias wmo='tv workmux-open'
 alias wmm='tv workmux-merge'
 alias wmx='tv workmux-remove'
 
-# Graphite
-alias gtsd='gt track && gt submit --ai --draft'
-
 # Custom Path Exports:
 export PATH=/usr/local/bin:$PATH
 

@@ -10,7 +10,6 @@ tap "osx-cross/arm"
 tap "osx-cross/avr"
 tap "qmk/qmk"
 tap "trufflesecurity/trufflehog"
-tap "withgraphite/tap"
 
 # Fonts
 cask "font-fira-code-nerd-font"
@@ -51,7 +50,6 @@ brew "telnet"
 brew "gitlogue"
 brew "hjr265/gittop/gittop"
 brew "trufflesecurity/trufflehog/trufflehog"
-brew "withgraphite/tap/graphite"
 
 # Kubernetes
 brew "derailed/k9s/k9s"
