@@ -31,7 +31,6 @@ map_theme() {
         "terafox") echo "Terafox" ;;
         "carbonfox") echo "Carbonfox" ;;
         "evergarden"|"evergarden-spring") echo "Everforest Dark Hard" ;;  # Ghostty doesn't have evergarden
-        "material") echo "Material" ;;
         "catppuccin-mocha") echo "Catppuccin Mocha" ;;
         "catppuccin-macchiato") echo "Catppuccin Macchiato" ;;
         "catppuccin-frappe") echo "Catppuccin Frappe" ;;
@@ -71,7 +70,6 @@ list_themes() {
     echo "  nordfox -> Nordfox"
     echo "  terafox -> Terafox"
     echo "  carbonfox -> Carbonfox"
-    echo "  material -> Material"
     echo "  catppuccin-mocha -> Catppuccin Mocha"
     echo "  catppuccin-macchiato -> Catppuccin Macchiato"
     echo "  catppuccin-frappe -> Catppuccin Frappe"

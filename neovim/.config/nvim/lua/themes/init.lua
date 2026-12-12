@@ -18,7 +18,6 @@ local colorscheme_to_terminal_theme = {
 	["everforest-light-medium"] = "everforest-light-medium",
 	["everforest-light-soft"] = "everforest-light-soft",
 	evergarden = "evergarden-spring",
-	material = "material",
 	["rose-pine"] = "rose-pine",
 	["rose-pine-moon"] = "rose-pine-moon",
 	["rose-pine-dawn"] = "rose-pine-dawn",
