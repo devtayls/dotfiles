@@ -9,7 +9,12 @@ return {
 
 			local package_list = {
 				-- LSPs
+				"biome",
 				"expert",
+				"gopls",
+				"lua-language-server",
+				"terraform-ls",
+				"typos-lsp",
 			}
 
 			mason.setup({})

@@ -20,36 +20,36 @@ return {
 		},
 		config = function()
 			-- Get capabilities from cmp-nvim-lsp
-			local capabilities = require("cmp_nvim_lsp").default_capabilities()
+			vim.lsp.config("*", {
+				capabilities = require("cmp_nvim_lsp").default_capabilities(),
+			})
 
-			local attach = function(client, buffer_number)
-				local options = {
-					buffer = buffer_number,
-				}
+			vim.api.nvim_create_autocmd("LspAttach", {
+				group = vim.api.nvim_create_augroup("user_lsp_attach", { clear = true }),
+				callback = function(args)
+					local client = vim.lsp.get_client_by_id(args.data.client_id)
+					local options = {
+						buffer = args.buf,
+					}
 
-				-- Enable semantic highlighting (richer than treesitter) when the server supports it
-				if client.server_capabilities.semanticTokensProvider then
-					vim.lsp.semantic_tokens.enable(true, { bufnr = buffer_number })
-				end
+					-- Enable semantic highlighting (richer than treesitter) when the server supports it
+					if client and client.server_capabilities.semanticTokensProvider then
+						vim.lsp.semantic_tokens.enable(true, { bufnr = args.buf })
+					end
 
-				-- Enter to go to definition
-				vim.keymap.set("n", "<CR>", vim.lsp.buf.definition, options)
-				-- Code actions (buffer-local, only available when LSP is attached)
-				vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, options)
-			end
+					-- Enter to go to definition
+					vim.keymap.set("n", "<CR>", vim.lsp.buf.definition, options)
+					-- Code actions (buffer-local, only available when LSP is attached)
+					vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, options)
+				end,
+			})
 
 			-- Terraform
-			vim.lsp.config("terraformls", {
-				on_attach = attach,
-				capabilities = capabilities,
-			})
 			vim.lsp.enable("terraformls")
 
 			-- Lua
 			-- lsp_config docs have a much more involved config. If something is weird, maybe grab that config?
 			vim.lsp.config("lua_ls", {
-				on_attach = attach,
-				capabilities = capabilities,
 				settings = {
 					Lua = {
 						format = {
@@ -75,8 +75,6 @@ return {
 
 			-- Biome
 			vim.lsp.config("biome", {
-				on_attach = attach,
-				capabilities = capabilities,
 				filetypes = {
 					"javascript",
 					"javascriptreact",
@@ -90,8 +88,6 @@ return {
 
 			-- typos lsp
 			vim.lsp.config("typos_lsp", {
-				on_attach = attach,
-				capabilities = capabilities,
 				-- Logging level of the language server. Logs appear in :LspLog. Defaults to error.
 				cmd_env = { RUST_LOG = "error" },
 				init_options = {
@@ -104,8 +100,6 @@ return {
 
 			-- YAML
 			vim.lsp.config("yamlls", {
-				on_attach = attach,
-				capabilities = capabilities,
 				settings = {
 					yaml = {
 						schemaStore = {
@@ -120,23 +114,13 @@ return {
 			vim.lsp.enable("yamlls")
 
 			-- Bash
-			vim.lsp.config("bashls", {
-				on_attach = attach,
-				capabilities = capabilities,
-			})
 			vim.lsp.enable("bashls")
 
 			-- Docker
-			vim.lsp.config("dockerls", {
-				on_attach = attach,
-				capabilities = capabilities,
-			})
 			vim.lsp.enable("dockerls")
 
 			-- Go
 			vim.lsp.config("gopls", {
-				on_attach = attach,
-				capabilities = capabilities,
 				settings = {
 					gopls = {
 						analyses = {
@@ -149,13 +133,7 @@ return {
 			vim.lsp.enable("gopls")
 
 			-- Expert - official Elixir LSP
-			vim.lsp.config("expert", {
-				on_attach = attach,
-				capabilities = capabilities,
-			})
 			vim.lsp.enable("expert")
-
-			return { on_attach = attach }
 		end,
 	},
 }
