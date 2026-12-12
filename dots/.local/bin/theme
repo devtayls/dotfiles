@@ -44,6 +44,7 @@ case "${1:-}" in
         ~/.config/tmux/switch-theme.sh "$NAME" >/dev/null 2>&1 || echo "  warn: tmux switch failed"
         ~/.config/kitty/switch-theme.sh "$NAME" >/dev/null 2>&1 || echo "  warn: kitty switch failed"
         ~/.config/ghostty/switch-theme.sh "$NAME" >/dev/null 2>&1 || echo "  warn: ghostty switch failed"
+        ~/.config/herdr-app/switch-theme.sh "$NAME" >/dev/null 2>&1 || echo "  warn: herdr switch failed"
 
         # Nudge any running Neovim instances (Neovim 0.11+ removed --serverlist;
         # find sockets via filesystem). Dead sockets fail harmlessly.

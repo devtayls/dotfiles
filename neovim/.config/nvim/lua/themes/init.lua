@@ -86,6 +86,27 @@ local function sync_terminal_theme(colorscheme)
 		end
 	end
 
+	-- Switch Herdr desktop app theme (only if theme file exists)
+	local herdr_theme_file = vim.fn.expand("~/.config/herdr-app/themes/" .. terminal_theme .. ".json")
+	local herdr_script = vim.fn.expand("~/dotfiles/herdr-app/.config/herdr-app/switch-theme.sh")
+	if vim.fn.filereadable(herdr_theme_file) == 1 and vim.fn.filereadable(herdr_script) == 1 then
+		if vim.system then
+			vim.system({ herdr_script, terminal_theme }, { text = true }, function(obj)
+				if obj.code ~= 0 then
+					vim.schedule(function()
+						vim.notify(
+							"Failed to switch Herdr theme: " .. (obj.stderr or obj.stdout or ""),
+							vim.log.levels.WARN
+						)
+					end)
+				end
+			end)
+		else
+			local cmd = string.format("'%s' '%s' >/dev/null 2>&1 &", herdr_script, terminal_theme)
+			os.execute(cmd)
+		end
+	end
+
 	-- Switch Tmux theme (only if theme file exists)
 	local tmux_themes_dir = vim.fn.expand("~/dotfiles/tmux/.config/tmux/themes")
 	local tmux_theme_file = tmux_themes_dir .. "/" .. terminal_theme .. ".conf"
