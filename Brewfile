@@ -13,7 +13,9 @@ tap "trufflesecurity/trufflehog"
 
 # Fonts
 cask "font-fira-code-nerd-font"
+cask "font-geist-mono-nerd-font"
 cask "font-jetbrains-mono-nerd-font"
+cask "font-maple-mono-nf"
 
 # Core tools
 brew "git"
@@ -57,11 +59,14 @@ brew "kdash-rs/kdash/kdash"
 
 # Languages & runtimes
 brew "rust"
+brew "bun"
 brew "qemu"
 
 # Misc tools
 brew "agavra/tap/tuicr"
 brew "christo-auer/eilmeldung/eilmeldung"
+brew "herdr"
+brew "imagemagick"
 
 # Cloud & infra
 brew "cloudflared"
@@ -76,6 +81,7 @@ brew "harfbuzz"
 brew "fop"
 brew "gnutls"
 brew "pillow"
+brew "cmake"
 brew "pkgconf"
 brew "protobuf"
 
