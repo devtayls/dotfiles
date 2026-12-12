@@ -63,4 +63,17 @@ return {
 			})
 		end,
 	},
+	{
+		"xero/miasma.nvim",
+		lazy = false,
+		priority = 1000,
+	},
+	{
+		"sainnhe/sonokai",
+		lazy = false,
+		priority = 1000,
+		config = function()
+			vim.g.sonokai_transparent_background = 1
+		end,
+	},
 }

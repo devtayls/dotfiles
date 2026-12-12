@@ -24,6 +24,8 @@ local colorscheme_to_terminal_theme = {
 	ember = "ember",
 	["ember-soft"] = "ember-soft",
 	["ember-light"] = "ember-light",
+	miasma = "miasma",
+	sonokai = "sonokai",
 	-- Add more mappings as needed
 }
 

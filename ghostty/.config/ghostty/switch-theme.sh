@@ -46,6 +46,8 @@ map_theme() {
         "rose-pine-moon") echo "Rose Pine Moon" ;;
         "dracula") echo "Dracula" ;;
         "kanagawa") echo "Kanagawa Wave" ;;
+        "miasma") echo "Miasma" ;;
+        "sonokai") echo "Sonokai" ;;
         *) echo "$1" ;;  # Return as-is if no mapping found
     esac
 }
@@ -85,6 +87,8 @@ list_themes() {
     echo "  rose-pine-moon -> Rose Pine Moon"
     echo "  dracula -> Dracula"
     echo "  kanagawa -> Kanagawa Wave"
+    echo "  miasma -> Miasma"
+    echo "  sonokai -> Sonokai"
     echo ""
     echo "You can also use any Ghostty theme name directly."
     echo "Run: /Applications/Ghostty.app/Contents/MacOS/ghostty +list-themes"
