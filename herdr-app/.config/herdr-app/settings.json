@@ -13,23 +13,23 @@
       "helpers": "folded"
     }
   },
-  "zoom": 1,
-  "sounds": {
-    "enabled": true
-  },
-  "font": "JetBrainsMono Nerd Font",
-  "font_ligatures": false,
-  "terminal_rtl": false,
-  "terminal_line_height": 1.1,
-  "terminal_cell_width": 1.05,
-  "terminal_scroll_speed": 1,
-  "minimum_contrast": 1,
-  "appearance": "dark",
-  "theme": "everforest-light",
-  "font_size": 13,
-  "font_weight": 600,
+  "clipboard_write": true,
   "terminal_opacity": 0.95,
   "terminal_padding": 10,
+  "zoom": 1.2000000476837158,
+  "sounds": {
+    "enabled": false
+  },
+  "font": "Maple Mono NF",
+  "font_size": 13.0,
+  "font_weight": 600,
+  "font_ligatures": true,
+  "terminal_rtl": false,
+  "terminal_line_height": 1.100000023841858,
+  "terminal_cell_width": 1.0499999523162842,
+  "terminal_scroll_speed": 1.0,
+  "minimum_contrast": 1.0,
   "option_as_alt": "on",
-  "clipboard_write": true
+  "appearance": "dark",
+  "theme": "everforest-light"
 }

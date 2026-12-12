@@ -6,7 +6,7 @@ theme = Everforest Dark Hard
 config-file = theme.conf
 
 # Font Configuration
-font-family = JetBrainsMono Nerd Font
+font-family = Maple Mono NF
 font-size = 13
 font-thicken = true
 
