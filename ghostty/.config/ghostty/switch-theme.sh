@@ -5,7 +5,7 @@
 # Example: ./switch-theme.sh "Everforest Dark Hard"
 
 SCRIPT_DIR="$(dirname "$0")"
-CONFIG_FILE="$SCRIPT_DIR/config"
+CONFIG_FILE="$SCRIPT_DIR/theme.conf"
 # Absolute path for theme files (Ghostty accepts absolute paths for `theme =`)
 THEMES_DIR="$(cd "$SCRIPT_DIR" && pwd)/themes"
 
@@ -124,16 +124,9 @@ switch_theme() {
         return 1
     fi
 
-    # Update config file (use | as sed delimiter — theme_name may be an absolute path)
-    if grep -q "^theme = " "$CONFIG_FILE"; then
-        # Theme line exists, replace it
-        sed -i.bak "s|^theme = .*|theme = $theme_name|" "$CONFIG_FILE" && rm -f "$CONFIG_FILE.bak"
-    else
-        # Theme line doesn't exist, add it after the first comment block
-        sed -i.bak "/^# Theme/a\\
-theme = $theme_name
-" "$CONFIG_FILE" && rm -f "$CONFIG_FILE.bak"
-    fi
+    # Overwrite via redirect, not sed -i: theme.conf is a stow symlink and
+    # sed -i would replace it with a regular file
+    printf 'theme = %s\n' "$theme_name" > "$CONFIG_FILE" || return 1
 
     # Force Ghostty to reload config immediately
     if pgrep -q ghostty; then
