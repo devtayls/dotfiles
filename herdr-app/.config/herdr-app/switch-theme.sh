@@ -48,6 +48,8 @@ EOF
     if [ -x "$HERDR_APP" ]; then
         "$HERDR_APP" do app.theme --name "$theme" >/dev/null 2>&1 || true
     fi
+    # Layout tints are hex (theme names can't carry alpha), so re-derive them
+    "$HERDR_HOME/herdr-opacity.py" --theme "$theme" || true
     echo "Herdr theme: $theme"
 }
 
