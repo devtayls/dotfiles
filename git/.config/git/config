@@ -24,3 +24,7 @@
   date = relative
 [pull]
 	rebase = true
+[filter "herdr-zoom"]
+	# Herdr rewrites settings.json zoom on every cmd-+/-; keep it out of the repo
+	clean = sed '/^  \"zoom\": /d'
+	smudge = cat
