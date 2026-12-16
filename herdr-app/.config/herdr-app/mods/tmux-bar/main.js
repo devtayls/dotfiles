@@ -1,6 +1,6 @@
 // A tmux-style status line: space as the session, its tabs as windows, a clock on the right.
 import { View, div, svg } from "gpui-kit";
-import { h_flex } from "gpui-base";
+import { h_flex, ScrollHandle } from "gpui-base";
 import { spaces, panes, layout, run, theme, settings, home, readTextFile } from "herdr";
 
 const H = 26;
@@ -71,6 +71,8 @@ const inside = (p, b) => b && p.x >= b.x && p.x < b.x + b.width && p.y >= b.y &&
 export default class TmuxBar extends View {
   init(_props, cx) {
     this.tmux = {}; // theme name -> its tmux colours, or null when it has no tmux theme
+    this.scroll = ScrollHandle.new();
+    this.revealed = null; // the active tab last scrolled into view
     cx.timer.every(20000, (cx) => cx.notify());
   }
 
@@ -178,21 +180,33 @@ export default class TmuxBar extends View {
         cx.notify();
       });
     // Like the tmux theme: each window opens with a notch and closes with an arrow.
-    left.forEach((s, i) => {
-      if (i > 0) row.child(arrow("right", t.chrome, s.bg));
-      row.child(s.tab ? this.tabSegment(s) : segment(s.id, s.text, s.bg, s.fg, s.onClick));
-      row.child(arrow("right", s.bg, t.chrome));
-    });
-    row.child(div().flex_1());
-    for (const p of panels) {
-      row.child(arrow("left", t.raised, t.chrome));
-      row.child(segment(p.id, p.text, t.raised, t.muted, p.onClick));
-      row.child(arrow("right", t.raised, t.chrome));
+    const [session, ...windows] = left;
+    row.child(segment(session.id, session.text, session.bg, session.fg));
+    row.child(arrow("right", session.bg, t.chrome));
+    // Windows scroll sideways between the fixed session and right side; one child per tab,
+    // so scroll_to_item(index) can bring the active tab into view when it changes.
+    const active = tabs.find((tab) => tab.active)?.id ?? null;
+    if (active !== this.revealed) {
+      this.revealed = active;
+      const at = tabs.findIndex((tab) => tab.id === active);
+      if (at >= 0) this.scroll.scroll_to_item(at);
     }
-    row.child(arrow("left", time.bg, t.chrome));
-    row.child(segment(time.id, time.text, time.bg, time.fg));
-    row.child(arrow("left", date.bg, time.bg));
-    row.child(segment(date.id, date.text, date.bg, date.fg));
-    return row;
+    row.child(h_flex().id("tb-tabs").flex_basis(0).flex_grow(1).flex_shrink(1).min_w(0).h(H).overflow_x_scroll().track_scroll(this.scroll)
+      .children(windows.map((s) => h_flex().flex_none()
+        .child(arrow("right", t.chrome, s.bg))
+        .child(this.tabSegment(s))
+        .child(arrow("right", s.bg, t.chrome)))));
+    // The right side keeps its width; the tab strip gives way to it.
+    const right = h_flex().flex_none().items_center();
+    for (const p of panels) {
+      right.child(arrow("left", t.raised, t.chrome));
+      right.child(segment(p.id, p.text, t.raised, t.muted, p.onClick));
+      right.child(arrow("right", t.raised, t.chrome));
+    }
+    right.child(arrow("left", time.bg, t.chrome));
+    right.child(segment(time.id, time.text, time.bg, time.fg));
+    right.child(arrow("left", date.bg, time.bg));
+    right.child(segment(date.id, date.text, date.bg, date.fg));
+    return row.child(right);
   }
 }
