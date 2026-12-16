@@ -11,6 +11,12 @@
       "sidebar_button": "rail",
       "space_marks": "color",
       "helpers": "folded"
+    },
+    "taylor": {
+      "pane_gaps": "6",
+      "sidebar_button": "rail",
+      "space_marks": "color",
+      "helpers": "folded"
     }
   },
   "clipboard_write": true,

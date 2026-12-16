@@ -20,8 +20,16 @@
           "label": "4"
         },
         {
+          "value": "6",
+          "label": "6"
+        },
+        {
           "value": "8",
           "label": "8"
+        },
+        {
+          "value": "10",
+          "label": "10"
         },
         {
           "value": "12",
@@ -31,128 +39,74 @@
       "set": {
         "4": {
           "sheet": {
-            "background": "chrome",
-            "corners": null,
-            "gap": 4,
-            "divider": null
+            "gap": 4
           },
           "main": {
-            "background": "chrome",
             "content": {
               "pane": {
-                "gap": 4,
-                "border": {
-                  "width": 1,
-                  "color": "border"
-                },
-                "corners": {
-                  "radii": [
-                    11,
-                    11,
-                    11,
-                    11
-                  ],
-                  "outside": "chrome"
-                }
+                "gap": 4
               }
             }
+          }
+        },
+        "6": {
+          "sheet": {
+            "gap": 6
           },
-          "panel": {
-            "background": "#1e232600",
-            "corners": {
-              "radii": [
-                11,
-                11,
-                11,
-                11
-              ],
-              "outside": "chrome"
-            },
-            "padding": 0
+          "main": {
+            "content": {
+              "pane": {
+                "gap": 6
+              }
+            }
           }
         },
         "8": {
           "sheet": {
-            "background": "chrome",
-            "corners": null,
-            "gap": 8,
-            "divider": null
+            "gap": 8
           },
           "main": {
-            "background": "chrome",
             "content": {
               "pane": {
-                "gap": 8,
-                "border": {
-                  "width": 1,
-                  "color": "border"
-                },
-                "corners": {
-                  "radii": [
-                    11,
-                    11,
-                    11,
-                    11
-                  ],
-                  "outside": "chrome"
-                }
+                "gap": 8
               }
             }
+          }
+        },
+        "10": {
+          "sheet": {
+            "gap": 10
           },
-          "panel": {
-            "background": "#1e232600",
-            "corners": {
-              "radii": [
-                11,
-                11,
-                11,
-                11
-              ],
-              "outside": "chrome"
-            },
-            "padding": 0
+          "main": {
+            "content": {
+              "pane": {
+                "gap": 10
+              }
+            }
           }
         },
         "12": {
           "sheet": {
-            "background": "chrome",
-            "corners": null,
-            "gap": 12,
-            "divider": null
+            "gap": 12
           },
           "main": {
-            "background": "chrome",
             "content": {
               "pane": {
-                "gap": 12,
-                "border": {
-                  "width": 1,
-                  "color": "border"
-                },
-                "corners": {
-                  "radii": [
-                    11,
-                    11,
-                    11,
-                    11
-                  ],
-                  "outside": "chrome"
-                }
+                "gap": 12
               }
             }
+          }
+        },
+        "off": {
+          "sheet": {
+            "gap": 0
           },
-          "panel": {
-            "background": "#1e232600",
-            "corners": {
-              "radii": [
-                11,
-                11,
-                11,
-                11
-              ],
-              "outside": "chrome"
-            },
-            "padding": 0
+          "main": {
+            "content": {
+              "pane": {
+                "gap": 0
+              }
+            }
           }
         }
       }
@@ -302,7 +256,13 @@
       "min": 44,
       "max": 480,
       "resizable": false,
-      "background": "#1e2326e5"
+      "background": "#1e2326e5",
+      "border": {
+        "width": 1,
+        "color": "#ffffff1f"
+      },
+      "radius": 16,
+      "shadow": "lg"
     },
     {
       "id": "work",
@@ -319,7 +279,13 @@
           },
           "window_drag": true,
           "hidden": true,
-          "background": "#1e2326e5"
+          "background": "#1e2326e5",
+          "border": {
+            "width": 1,
+            "color": "#ffffff1f"
+          },
+          "radius": 16,
+          "shadow": "md"
         },
         {
           "id": "work-body",
@@ -333,7 +299,7 @@
                 "px": 8
               },
               "hidden": true,
-              "background": "#1e2326e5"
+              "background": "#1e232600"
             },
             {
               "id": "sheet",
@@ -348,19 +314,20 @@
                       "background": "#1e2326e5",
                       "border": {
                         "width": 1,
-                        "color": "background"
+                        "color": "#ffffff14"
                       },
                       "focus": {
                         "width": 1,
-                        "color": "accent"
+                        "color": "#ffffff2e"
                       },
                       "focus_lone": false,
                       "veil": 0.15000000596046448,
-                      "gap": 1,
-                      "lone": true
+                      "gap": 10,
+                      "lone": true,
+                      "radius": 16
                     }
                   },
-                  "background": "border"
+                  "background": "#1e232600"
                 },
                 {
                   "id": "panel",
@@ -404,23 +371,19 @@
                     1,
                     0
                   ],
-                  "background": "#1e2326e5"
+                  "background": "#1e2326e5",
+                  "border": {
+                    "width": 1,
+                    "color": "#ffffff1f"
+                  },
+                  "radius": 16,
+                  "shadow": "lg"
                 }
               ],
               "background": "#1e232600",
-              "corners": {
-                "radii": [
-                  11,
-                  11,
-                  11,
-                  11
-                ],
-                "outside": "chrome"
-              },
-              "divider": {
-                "width": 1,
-                "color": "border"
-              }
+              "corners": null,
+              "divider": null,
+              "gap": 6
             },
             {
               "id": "sheet-right-margin",
@@ -429,10 +392,12 @@
               "size": {
                 "px": 8
               },
-              "background": "#1e2326e5"
+              "background": "#1e232600",
+              "hidden": true
             }
           ],
-          "resizable": false
+          "resizable": false,
+          "gap": 6
         },
         {
           "id": "work-bottom",
@@ -441,7 +406,8 @@
           "size": {
             "px": 8
           },
-          "background": "#1e2326e5"
+          "background": "#1e232600",
+          "hidden": true
         },
         {
           "id": "tmux-bar",
@@ -453,10 +419,16 @@
           "content": {
             "mod": "tmux-bar"
           },
-          "background": "#1e2326e5"
+          "background": "#1e2326e5",
+          "border": {
+            "width": 1,
+            "color": "#ffffff1f"
+          },
+          "radius": 12
         }
       ],
-      "resizable": false
+      "resizable": false,
+      "gap": 6
     }
   ],
   "background": "#1e232601",
@@ -466,8 +438,8 @@
   ],
   "titlebar": "none",
   "traffic_lights": [
-    12,
-    16
+    24,
+    26
   ],
   "preview": "mods/sheet-tabs/preview.svg",
   "title": "Taylor",
@@ -478,5 +450,7 @@
     "background": "#1e232600"
   },
   "terminal_opacity": 0,
-  "window_blur": true
+  "window_blur": true,
+  "padding": 6,
+  "gap": 6
 }
