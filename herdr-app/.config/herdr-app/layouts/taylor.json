@@ -327,7 +327,17 @@
                       "radius": 16
                     }
                   },
-                  "background": "#1e232600"
+                  "background": "#1e232600",
+                  "floating": [
+                    {
+                      "id": "vimnav",
+                      "content": {
+                        "mod": "vimnav"
+                      },
+                      "edge": "bottom",
+                      "align": "end"
+                    }
+                  ]
                 },
                 {
                   "id": "panel",

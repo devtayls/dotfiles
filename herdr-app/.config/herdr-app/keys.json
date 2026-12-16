@@ -80,10 +80,10 @@
     "cmd-left": "send:\u0001",
     "cmd-right": "send:\u0005",
     "cmd-backspace": "send:\u0015",
-    "ctrl-h": "pane.go:left",
-    "ctrl-j": "pane.go:down",
-    "ctrl-k": "pane.go:up",
-    "ctrl-l": "pane.go:right",
+    "ctrl-h": "vimnav.left",
+    "ctrl-j": "vimnav.down",
+    "ctrl-k": "vimnav.up",
+    "ctrl-l": "vimnav.right",
     "ctrl-b": "app.palette"
   }
 }
