@@ -61,8 +61,8 @@
     "ctrl-b": "app.palette",
     "shift-left": "tab.prev",
     "shift-right": "tab.next",
-    "shift-up": "agent.prev",
-    "shift-down": "agent.next",
+    "shift-up": "space.prev",
+    "shift-down": "space.next",
     "ctrl-shift-up": "space.prev",
     "ctrl-shift-down": "space.next"
   },
