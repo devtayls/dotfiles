@@ -1,0 +1,65 @@
+onboarding = false
+[keys]
+prefix = "ctrl+b"
+previous_agent = "ctrl+shift+up"
+next_agent = "ctrl+shift+down"
+previous_tab = "ctrl+shift+left"
+next_tab = "ctrl+shift+right"
+
+[ui]
+status_indicators = "symbols"
+
+show_agent_labels_on_pane_borders = false
+agent_panel_sort = "spaces"
+hide_tab_bar_when_single_tab = true
+[theme]
+name = "gruvbox-light"
+auto_switch = false
+
+# Everforest Light (medium)
+[theme.custom]
+panel_bg = "#fdf6e3"
+sidebar_bg = "#f4f0d9"
+surface_dim = "#efebd4"
+surface0 = "#e6e2cc"
+surface1 = "#e0dcc7"
+active_row_bg = "#e6e2cc"
+selection_bg = "#eaedc8"
+overlay0 = "#a6b0a0"
+overlay1 = "#939f91"
+subtext0 = "#829181"
+text = "#5c6a72"
+accent = "#8da101"
+green = "#8da101"
+yellow = "#dfa000"
+red = "#f85552"
+peach = "#f57d26"
+blue = "#3a94c5"
+teal = "#35a77c"
+mauve = "#df69ba"
+
+[ui.sidebar.agents]
+rows = [["state_icon", "tab"], ["workspace"], ["agent"]]
+
+[ui.toast]
+delivery = "off"
+
+[ui.sound]
+enabled = false
+
+# hwt worktree keybindings — uses hwt's built-in interactive workflow (no herdr plugin needed).
+[[keys.command]]
+key = "prefix+shift+g"
+type = "popup"
+command = "hwt herdr create"
+description = "new configured worktree"
+width = "80%"
+height = "80%"
+
+[[keys.command]]
+key = "prefix+shift+d"
+type = "popup"
+command = "hwt herdr remove"
+description = "remove configured worktree"
+width = "80%"
+height = "50%"
