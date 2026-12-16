@@ -102,6 +102,26 @@ dots_unstow() {
 dots_stow() {
   local src="$1"
   (cd "$src" && stow --no-folding -t "$HOME" */)
+  dots_link_herdr_mods "$src"
+}
+
+# Link each Herdr mod as a whole folder (herdr-app's .stow-local-ignore skips mods/):
+# Herdr refuses module imports that resolve outside a mod's folder, which per-file
+# links would cause. A real folder in the way is left alone with a warning.
+dots_link_herdr_mods() {
+  local src="$1" dir name dest
+  local target="$HOME/.config/herdr-app/mods"
+  mkdir -p "$target"
+  for dir in "$src"/herdr-app/.config/herdr-app/mods/*/; do
+    [ -d "$dir" ] || continue
+    name="$(basename "$dir")"
+    dest="$target/$name"
+    if [ -e "$dest" ] && [ ! -L "$dest" ]; then
+      echo "  warn: $dest is a real folder; not linking herdr mod $name"
+      continue
+    fi
+    ln -sfn "${dir%/}" "$dest"
+  done
 }
 
 # Remove dotfiles-owned symlinks whose targets no longer exist.

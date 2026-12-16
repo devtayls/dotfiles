@@ -28,6 +28,7 @@ tasks:
     dir: '{{.DOTFILES_DIR}}'
     cmds:
       - stow --no-folding */
+      - bash -c 'source dots/.local/lib/dots-common.sh && dots_link_herdr_mods "$PWD"'
 
   herdr-sync:
     desc: "Sync Herdr app themes and terminal settings from Ghostty config"

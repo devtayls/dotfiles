@@ -59,7 +59,7 @@ Top-level directories (stow packages):
 - `zsh/` - Zsh with oh-my-zsh and powerlevel10k
 - `git/` - Git configuration and global gitignore
 - `ghostty/` - Ghostty terminal emulator (current terminal)
-- `herdr-app/` - Herdr desktop app `settings.json` and `keys.json` (everything else in `~/.config/herdr-app/` is shipped or app state), plus theme scripts: `switch-theme.sh` (called by `theme` and nvim's theme sync) and `sync-themes.py` (rebuilds `~/.config/herdr-app/themes/*.json` from Ghostty's `switch-theme.sh` map; rerun after adding a theme there)
+- `herdr-app/` - Herdr desktop app `settings.json`, `keys.json`, the personal `layouts/taylor.json` (clone of shipped `main`: foldable sidebar lists, PR panel, tmux-style bottom bar, no pane headers) and personal mods: `my-side` (clone of `sheet-side` with fold chevrons), `prs` (PostHog's PR panel from github.com/PostHog/herdr, with fold chevron) and `tmux-bar` (bottom bar using `~/.config/tmux/themes/<theme>.conf` colours). Mods are linked as whole folders by `task stow` (`.stow-local-ignore` skips `mods/`), because Herdr refuses imports that resolve outside a mod's folder. Everything else in `~/.config/herdr-app/` is shipped or app state. Also theme scripts: `switch-theme.sh` (called by `theme` and nvim's theme sync) and `sync-themes.py` (rebuilds `~/.config/herdr-app/themes/*.json` from Ghostty's `switch-theme.sh` map; rerun after adding a theme there)
 - `mise/` - Mise version manager configuration
 - `dots/` - Custom dotfiles management script
 

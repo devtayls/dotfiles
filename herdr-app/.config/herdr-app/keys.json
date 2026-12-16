@@ -64,7 +64,9 @@
     "shift-up": "space.prev",
     "shift-down": "space.next",
     "ctrl-shift-up": "space.prev",
-    "ctrl-shift-down": "space.next"
+    "ctrl-shift-down": "space.next",
+    "cmd-shift-g": "prs.toggle",
+    "cmd-alt-g": "layout.toggle:pull-requests"
   },
   "terminal": {
     "cmd-f": "terminal.search",

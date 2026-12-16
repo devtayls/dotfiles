@@ -1,0 +1,4 @@
+# Herdr mods are linked as whole folders by `task stow` (Herdr refuses module imports
+# that resolve outside a mod's folder, which per-file links would cause).
+^/\.config/herdr-app/mods
+\.DS_Store

@@ -1,2 +1,6 @@
 # AI-generated plans and notes
 plans/
+
+# Herdr rewrites these type files into every mod folder on start
+herdr-app/.config/herdr-app/mods/*/jsconfig.json
+herdr-app/.config/herdr-app/mods/*/*.d.ts
