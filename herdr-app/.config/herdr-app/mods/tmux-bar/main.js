@@ -103,7 +103,6 @@ export default class TmuxBar extends View {
   tabSegment(s) {
     const id = s.tab.id;
     return segment(s.id, s.text, s.bg, s.fg).cursor_pointer()
-      .when(s.dragged, (el) => el.opacity(0.5))
       .on_mouse_down("left", (e, cx) => {
         cx.stop_propagation();
         this.drag = { id, x: e.position.x, moved: false, over: null, overBounds: null };
@@ -133,11 +132,13 @@ export default class TmuxBar extends View {
     left.push({ id: "tb-session", text: `🐸 ${(space?.name ?? "herdr").toUpperCase()}`, bg: t.accent, fg: t.accent_foreground });
     tabs.forEach((tab, i) => {
       const alert = tab.status === "blocked" ? t.blocked : tab.status === "done" ? t.done : null;
-      const fg = tab.active ? t.accent_foreground : t.muted;
+      // The dragged tab becomes a hole in the bar (chrome) rather than fading: the window is
+      // translucent, so opacity would mix in whatever is behind it.
+      const lifted = i === from;
+      const fg = lifted ? (tab.active ? t.accent : t.muted) : tab.active ? t.accent_foreground : t.muted;
       left.push({
         id: `tb-tab-${tab.id}`,
         tab,
-        dragged: i === from,
         text: h_flex().gap(5).items_center()
           .when(i === to && to < from, (el) => el.child(bar(fg)))
           .child(`${tab.index}`)
@@ -145,7 +146,7 @@ export default class TmuxBar extends View {
           .child(div().max_w(220).truncate().child(tabLabel(tab, allPanes)))
           .when(Boolean(alert) && !tab.active, (el) => el.child(div().size(6).rounded(3).bg(alert)))
           .when(i === to && to > from, (el) => el.child(bar(fg))),
-        bg: tab.active ? t.accent : t.raised,
+        bg: lifted ? t.chrome : tab.active ? t.accent : t.raised,
         fg,
       });
     });
