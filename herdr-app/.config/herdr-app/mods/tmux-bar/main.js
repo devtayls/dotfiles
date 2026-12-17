@@ -92,10 +92,12 @@ async function waitFor(cx, cond) {
 }
 
 // Moves a running terminal to a new place: Herdr has no "move pane", so take its pane away
-// (it keeps running) and give it a new one. `place` is "tab", "right" or "down".
-async function moveTerminal(cx, terminal, place) {
+// (it keeps running) and give it a new one. `place` is "tab", "right" or "down"; right and down
+// are beside the focused pane, which `beforeKeep` can change once the terminal is parked.
+async function moveTerminal(cx, terminal, place, beforeKeep) {
   run("terminal.park", { terminal });
-  await waitFor(cx, () => !panes().some((p) => p.terminal === terminal));
+  if (!(await waitFor(cx, () => !panes().some((p) => p.terminal === terminal)))) return null;
+  beforeKeep?.();
   run("terminal.keep", { terminal, place });
   return waitFor(cx, () => panes().find((p) => p.terminal === terminal));
 }
@@ -152,6 +154,19 @@ export default class TmuxBar extends View {
       const pane = await moveTerminal(cx, drag.terminal, "tab");
       // Keep names the tab after the terminal ("t38"); go back to Herdr's own naming.
       if (pane) run("tab.rename", { id: pane.tab, name: "" });
+    });
+  }
+
+  // A pane dragged by its split-handle onto another pane's footer: swap the two, or move it
+  // beside that pane. Keep only places right, so "left" places right and then swaps.
+  rearrange(drag, cx) {
+    if (drag.zone === "swap") {
+      run("pane.swap", { pane: drag.pane, target: drag.target });
+      return;
+    }
+    cx.spawn(async (cx) => {
+      const pane = await moveTerminal(cx, drag.terminal, "right", () => run("pane.focus", { pane: drag.target }));
+      if (pane && drag.zone === "left") run("pane.swap", { pane: pane.pane, direction: "left" });
     });
   }
 
@@ -228,6 +243,8 @@ export default class TmuxBar extends View {
       .on_window_mouse_move((e, cx) => {
         // A pane's split-handle is being dragged: light up the bar while it's over it.
         if (shared("split-drag")) {
+          // The bar is always shown, unlike the footer that started the drag: it ends stray drags.
+          if (e.pressed_button !== "left") { setShared("split-drag", null); this.splitOver = false; cx.notify(); }
           const over = e.pressed_button === "left" && inside(e.position, e.bounds);
           if (over !== Boolean(this.splitOver)) { this.splitOver = over; cx.notify(); }
         }
@@ -247,6 +264,8 @@ export default class TmuxBar extends View {
           setShared("split-drag", null);
           this.splitOver = false;
           if (e.bounds && inside(e.position, e.bounds)) this.splitOut(split, cx);
+          // The footer it was over may have hidden since, so check the release against its last rect.
+          else if (split.target && inside(e.position, split.rect)) this.rearrange(split, cx);
         }
         const d = this.drag;
         if (!d) return;
@@ -277,10 +296,12 @@ export default class TmuxBar extends View {
     // The right side keeps its width; the tab strip gives way to it.
     const right = h_flex().flex_none().items_center();
     // What letting go will do, while a tab or a pane is being dragged between the two.
+    const split = shared("split-drag");
+    const paneHint = { swap: "swap ⇄", left: "beside ←", right: "beside →" }[split?.target ? split.zone : ""];
     const hint = drag?.zone ? `split ${ARROWS[drag.zone]}`
-      : shared("split-drag") ? (this.splitOver ? "new tab ⤓" : "drop on bar → new tab") : null;
+      : split ? (this.splitOver ? "new tab ⤓" : paneHint ?? "drop on bar → tab · on a pane → move") : null;
     if (hint) {
-      const lit = Boolean(drag?.zone || this.splitOver);
+      const lit = Boolean(drag?.zone || this.splitOver || paneHint);
       right.child(arrow("left", lit ? t.accent : t.raised, t.chrome));
       right.child(segment("tb-hint", hint, lit ? t.accent : t.raised, lit ? t.accent_foreground : t.muted));
       right.child(arrow("right", lit ? t.accent : t.raised, t.chrome));
