@@ -1,7 +1,7 @@
 // A tmux-style status line: space as the session, its tabs as windows, a clock on the right.
 import { View, div, svg } from "gpui-kit";
 import { h_flex, ScrollHandle } from "gpui-base";
-import { spaces, panes, layout, run, theme, settings, home, readTextFile } from "herdr";
+import { spaces, panes, layout, run, theme, settings, home, readTextFile, shared, setShared, checking } from "herdr";
 
 const H = 26;
 
@@ -68,6 +68,38 @@ function segment(id, text, bg, fg, onClick) {
 
 const inside = (p, b) => b && p.x >= b.x && p.x < b.x + b.width && p.y >= b.y && p.y < b.y + b.height;
 
+// Where a tab dropped above the bar joins the shown tab: "left", "right", "up" or "down" of the
+// focused pane. Herdr doesn't tell mods where panes are, so the drop is given as a fraction of
+// the work area above the bar: fx 0 = its left edge, 1 = its right; fy 0 = the window top, 1 = the bar.
+// A drop within 20% of an edge splits toward that edge (just above the bar means "down");
+// anywhere in the middle means "right", the usual split, so a loose drop doesn't flip sides.
+function splitZone(fx, fy) {
+  const edges = { left: fx, right: 1 - fx, up: fy, down: 1 - fy };
+  const [side, distance] = Object.entries(edges).sort((a, b) => a[1] - b[1])[0];
+  return distance < 0.2 ? side : "right";
+}
+
+const ARROWS = { left: "←", right: "→", up: "↑", down: "↓" };
+
+// Polls a live condition until it holds (a parked terminal gone, a kept one shown), up to ~2s.
+async function waitFor(cx, cond) {
+  for (let i = 0; i < 40; i++) {
+    const v = cond();
+    if (v) return v;
+    await cx.sleep(50);
+  }
+  return null;
+}
+
+// Moves a running terminal to a new place: Herdr has no "move pane", so take its pane away
+// (it keeps running) and give it a new one. `place` is "tab", "right" or "down".
+async function moveTerminal(cx, terminal, place) {
+  run("terminal.park", { terminal });
+  await waitFor(cx, () => !panes().some((p) => p.terminal === terminal));
+  run("terminal.keep", { terminal, place });
+  return waitFor(cx, () => panes().find((p) => p.terminal === terminal));
+}
+
 export default class TmuxBar extends View {
   init(_props, cx) {
     this.tmux = {}; // theme name -> its tmux colours, or null when it has no tmux theme
@@ -101,6 +133,28 @@ export default class TmuxBar extends View {
     }
   }
 
+  // Every terminal of another tab joins the shown one beside its focused pane. Keep can only
+  // place right or down, so left and up place there and then swap.
+  mergeTab(tabId, zone, cx) {
+    const terminals = panes().filter((p) => p.tab === tabId && p.terminal).map((p) => p.terminal);
+    const place = zone === "left" || zone === "right" ? "right" : "down";
+    cx.spawn(async (cx) => {
+      for (const terminal of terminals) {
+        const pane = await moveTerminal(cx, terminal, place);
+        if (pane && (zone === "left" || zone === "up")) run("pane.swap", { pane: pane.pane, direction: zone });
+      }
+    });
+  }
+
+  // A pane dragged by its split-handle onto the bar becomes a tab of its own.
+  splitOut(drag, cx) {
+    cx.spawn(async (cx) => {
+      const pane = await moveTerminal(cx, drag.terminal, "tab");
+      // Keep names the tab after the terminal ("t38"); go back to Herdr's own naming.
+      if (pane) run("tab.rename", { id: pane.tab, name: "" });
+    });
+  }
+
   // A press selects the tab on release; moving first drags it onto another tab instead.
   tabSegment(s) {
     const id = s.tab.id;
@@ -119,6 +173,14 @@ export default class TmuxBar extends View {
 
   render(cx) {
     const t = this.colors(cx);
+    // Share the bar's palette so split-handle matches it. Only on change, and after this render:
+    // setting shared state re-renders every mod, so setting it mid-render would loop.
+    const palette = { chrome: t.chrome, accent: t.accent, accent_foreground: t.accent_foreground, raised: t.raised, muted: t.muted };
+    const key = JSON.stringify(palette);
+    if (key !== this.published && !checking()) {
+      this.published = key;
+      cx.timer.after(0, () => setShared("tmux-bar.palette", palette));
+    }
     const space = spaces().find((s) => s.active);
     const tabs = (space?.tabs ?? []).filter((tab) => !tab.settled || tab.active);
     const allPanes = panes();
@@ -164,18 +226,34 @@ export default class TmuxBar extends View {
     const row = h_flex().id("tmux-bar").size_full().items_center().bg(t.chrome)
       .font_family(settings()?.font ?? "Maple Mono NF").text_size(13)
       .on_window_mouse_move((e, cx) => {
+        // A pane's split-handle is being dragged: light up the bar while it's over it.
+        if (shared("split-drag")) {
+          const over = e.pressed_button === "left" && inside(e.position, e.bounds);
+          if (over !== Boolean(this.splitOver)) { this.splitOver = over; cx.notify(); }
+        }
         const d = this.drag;
         if (!d) return;
         if (e.pressed_button !== "left") { this.drag = null; cx.notify(); return; }
         if (!d.moved && Math.abs(e.position.x - d.x) > 4) { d.moved = true; cx.notify(); }
         if (d.over && !inside(e.position, d.overBounds)) { d.over = null; cx.notify(); }
+        // Above the bar, a tab other than the shown one would join it as a split.
+        const zone = d.moved && d.id !== active && e.local_position.y < 0
+          ? splitZone(e.local_position.x / e.bounds.width, e.position.y / e.bounds.y) : null;
+        if (zone !== d.zone) { d.zone = zone; cx.notify(); }
       })
-      .on_window_mouse_up("left", (_e, cx) => {
+      .on_window_mouse_up("left", (e, cx) => {
+        const split = shared("split-drag");
+        if (split) {
+          setShared("split-drag", null);
+          this.splitOver = false;
+          if (e.bounds && inside(e.position, e.bounds)) this.splitOut(split, cx);
+        }
         const d = this.drag;
         if (!d) return;
         this.drag = null;
         const target = tabs.findIndex((tab) => tab.id === d.over);
         if (!d.moved) run("tab.select", { id: d.id });
+        else if (d.zone) this.mergeTab(d.id, d.zone, cx);
         else if (target >= 0 && d.over !== d.id) run("tab.move", { id: d.id, index: target + 1 });
         cx.notify();
       });
@@ -198,6 +276,15 @@ export default class TmuxBar extends View {
         .child(arrow("right", s.bg, t.chrome)))));
     // The right side keeps its width; the tab strip gives way to it.
     const right = h_flex().flex_none().items_center();
+    // What letting go will do, while a tab or a pane is being dragged between the two.
+    const hint = drag?.zone ? `split ${ARROWS[drag.zone]}`
+      : shared("split-drag") ? (this.splitOver ? "new tab ⤓" : "drop on bar → new tab") : null;
+    if (hint) {
+      const lit = Boolean(drag?.zone || this.splitOver);
+      right.child(arrow("left", lit ? t.accent : t.raised, t.chrome));
+      right.child(segment("tb-hint", hint, lit ? t.accent : t.raised, lit ? t.accent_foreground : t.muted));
+      right.child(arrow("right", lit ? t.accent : t.raised, t.chrome));
+    }
     for (const p of panels) {
       right.child(arrow("left", t.raised, t.chrome));
       right.child(segment(p.id, p.text, t.raised, t.muted, p.onClick));

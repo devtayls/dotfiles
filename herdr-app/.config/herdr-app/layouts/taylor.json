@@ -200,6 +200,20 @@
               "min": 59
             },
             {
+              "id": "pull-requests",
+              "type": "block",
+              "content": {
+                "mod": "prs",
+                "props": {
+                  "fold": "pull-requests"
+                }
+              },
+              "size": {
+                "px": 42
+              },
+              "min": 42
+            },
+            {
               "id": "agents",
               "type": "block",
               "content": {
@@ -210,23 +224,9 @@
                 }
               },
               "size": {
-                "weight": 1
+                "px": 36
               },
               "min": 36
-            },
-            {
-              "id": "pull-requests",
-              "type": "block",
-              "content": {
-                "mod": "prs",
-                "props": {
-                  "fold": "pull-requests"
-                }
-              },
-              "size": {
-                "weight": 1
-              },
-              "min": 42
             }
           ],
           "divider": {
@@ -324,7 +324,15 @@
                       "veil": 0.15000000596046448,
                       "gap": 10,
                       "lone": true,
-                      "radius": 16
+                      "radius": 16,
+                      "header": {
+                        "content": {
+                          "mod": "split-handle"
+                        },
+                        "reveal": "hover",
+                        "height": 30,
+                        "position": "bottom"
+                      }
                     }
                   },
                   "background": "#1e232600",

@@ -2,6 +2,7 @@ import { div, svg, image } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
 import { run, props } from "herdr";
 import { toggleFold, isFolded } from "./fold.js";
+import { draggableSection, consumeDrag, withDropEdge } from "./section-drag.js";
 import { comparePriority } from "./github.js";
 import { step, queueFor, stackGroups, layerWaitingOn, visualAsks, fixable } from "./steps.js";
 import { CLAUDE_ICON, agentOnPr, showTab } from "./claude.js";
@@ -408,7 +409,11 @@ export function sidebarReviews(view, t) {
 
 export function sidebarHeader(view, t, counts) {
   const failing = view.failures > 0;
-  return h_flex()
+  // The fold id is also the section's block id: dragging this row reorders the sidebar sections.
+  const section = props()?.fold;
+  const row = h_flex()
+    .id("prs-heading")
+    .when(Boolean(section), (el) => draggableSection(el, section, view))
     .px(6)
     .pt(8)
     .pb(6)
@@ -423,7 +428,7 @@ export function sidebarHeader(view, t, counts) {
           .flex()
           .items_center()
           .cursor_pointer()
-          .on_click(() => toggleFold(props().fold, 42))
+          .on_click(() => { if (!consumeDrag(view)) toggleFold(props().fold, 42); })
           .child(icon(t, isFolded(props().fold, 42) ? "chevron-right" : "chevron-down", "dim", 12)),
       ),
     )
@@ -451,7 +456,7 @@ export function sidebarHeader(view, t, counts) {
         .id("prs-fold")
         .flex_1()
         .h(28)
-        .when(Boolean(props()?.fold), (el) => el.cursor_pointer().on_click(() => toggleFold(props().fold, 42))),
+        .when(Boolean(props()?.fold), (el) => el.cursor_pointer().on_click(() => { if (!consumeDrag(view)) toggleFold(props().fold, 42); })),
     )
     .when(Boolean(view.statusAlert()), (el) => {
       const alert = view.statusAlert();
@@ -474,6 +479,7 @@ export function sidebarHeader(view, t, counts) {
     .when(view.sidebarTab === "mine", (el) => el.child(draftsButton(view, t)))
     .child(h_flex().id("prs-sb-refresh").p(4).rounded(5).cursor_pointer().hover((el) => el.bg(t.hover)).on_click((_e, cx) => view.refreshAll(cx)).child(icon(t, "refresh", failing ? "warn" : "dim", 12, view.loading())))
     .child(h_flex().id("prs-sb-page").px(5).h(20).items_center().rounded(5).cursor_pointer().hover((el) => el.bg(t.hover)).on_click(() => view.openPage()).child(div().text_size(11).text_color(t.dim).child("⤢")));
+  return section ? withDropEdge(row, section, t.accent) : row;
 }
 
 function draftsButton(view, t) {

@@ -6,6 +6,7 @@ import { SidebarMenu, formatShortcut, icon } from "./menus.js";
 import { SpaceList } from "./spaces.js";
 import { SIDEBAR, DEFAULT_SIDEBAR_WIDTH, expanded, findNode, sidebarMode, rememberWidth, toggleSidebar } from "./sidebar.js";
 import { toggleFold, isFolded } from "./fold.js";
+import { draggableSection, consumeDrag, isDraggedSection, withDropEdge } from "./section-drag.js";
 
 export default class SheetSide extends View {
   init(_props, cx) {
@@ -65,11 +66,14 @@ export default class SheetSide extends View {
   }
 
   // headerPx: how tall this part is when folded to its heading (props().fold names its block).
+  // The fold id is also the section's block id, so the heading drags the section to reorder.
   heading(t, title, headerPx = null) {
     const fold = headerPx && title ? props()?.fold : null;
-    return h_flex().id(`heading-${this.part}`).h(30).flex_none().px(8).items_center().justify_between()
-      .text_size(11.5).font_medium().text_color(t.dim)
-      .when(Boolean(fold), el => el.cursor_pointer().on_click(() => toggleFold(fold, headerPx)))
+    const row = h_flex().id(`heading-${this.part}`).h(30).flex_none().px(8).items_center().justify_between()
+      .text_size(11.5).font_medium().text_color(fold && isDraggedSection(fold) ? t.accent : t.dim)
+      .when(Boolean(fold), el => draggableSection(el.cursor_pointer()
+        .on_click(() => { if (!consumeDrag(this)) toggleFold(fold, headerPx); }), fold, this));
+    return (fold ? withDropEdge(row, fold, t.accent) : row)
       .child(h_flex().gap(4).items_center()
         .when(Boolean(fold), el => el.child(icon(`chevron-${isFolded(fold, headerPx) ? "right" : "down"}`, 12)))
         .child(title));
