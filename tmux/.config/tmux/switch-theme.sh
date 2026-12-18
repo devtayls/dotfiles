@@ -48,9 +48,8 @@ switch_theme() {
         return 1
     fi
 
-    # Persist the choice — tmux.conf's run-shell line reads this on startup
-    mkdir -p ~/.local/state/theme
-    echo "$theme" > ~/.local/state/theme/current
+    # Persisting the choice is the `theme` orchestrator's job (tmux.conf's
+    # run-shell line reads ~/.local/state/theme/current on startup)
 
     # Apply to running tmux server (runtime only; tmux.conf never changes)
     if command -v tmux &>/dev/null && tmux info &>/dev/null 2>&1; then

@@ -1,10 +1,10 @@
 #!/usr/bin/env -S python3 -I
-"""Build Herdr desktop app themes from the Ghostty theme switcher.
+"""Build Herdr desktop app themes from the theme registry's Ghostty palettes.
 
-Every name that ghostty/switch-theme.sh maps (e.g. "rose-pine" -> "Rose Pine")
+Every name in ~/.config/theme/themes.tsv (e.g. "rose-pine" -> "Rose Pine")
 becomes ~/.config/herdr-app/themes/<name>.json, so `theme <name>` resolves the
-same palette in Ghostty and Herdr. Themes in that folder that Ghostty doesn't
-map (e.g. a hand-made everforest-light.json) are left alone.
+same palette in Ghostty and Herdr. Themes in that folder that aren't in the
+registry (e.g. a hand-made everforest-light.json) are left alone.
 
 Usage: sync-themes.py [--dry-run]
 """
@@ -14,24 +14,22 @@ import re
 import sys
 
 HOME = pathlib.Path.home()
-GHOSTTY_SWITCHER = HOME / "dotfiles/ghostty/.config/ghostty/switch-theme.sh"
-GHOSTTY_CUSTOM = GHOSTTY_SWITCHER.parent / "themes"
+REGISTRY = HOME / ".config/theme/themes.tsv"
+GHOSTTY_CUSTOM = HOME / ".config/ghostty/themes"
 GHOSTTY_BUILTIN = pathlib.Path("/Applications/Ghostty.app/Contents/Resources/ghostty/themes")
 HERDR_THEMES = HOME / ".config/herdr-app/themes"
 
-# Matches map_theme cases like:  "evergarden"|"evergarden-spring") echo "Everforest Dark Hard" ;;
-CASE = re.compile(r'^\s*((?:"[^"]+"\|?)+)\)\s*echo\s+"([^"]+)"')
 HEX = r"(#[0-9a-fA-F]{6})"
 
 
 def ghostty_mapping():
     mapping = {}
-    for line in GHOSTTY_SWITCHER.read_text().splitlines():
-        if m := CASE.match(line):
-            target = m[2].replace("$THEMES_DIR", str(GHOSTTY_CUSTOM))
-            path = pathlib.Path(target) if target.startswith("/") else GHOSTTY_BUILTIN / target
-            for name in re.findall(r'"([^"]+)"', m[1]):
-                mapping[name] = path
+    for line in REGISTRY.read_text().splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        name, ghostty = line.split("\t")
+        # *.conf is one of our files; anything else is a Ghostty built-in
+        mapping[name] = (GHOSTTY_CUSTOM if ghostty.endswith(".conf") else GHOSTTY_BUILTIN) / ghostty
     return mapping
 
 

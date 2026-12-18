@@ -4,6 +4,7 @@
 # delegates per-tool updates to each tool's switch-theme.sh script.
 
 STATE_FILE="$HOME/.local/state/theme/current"
+REGISTRY="$HOME/.config/theme/themes.tsv"
 
 usage() {
     cat <<EOF
@@ -14,9 +15,8 @@ usage: theme [<name>|list|current]
   theme current  print current theme name
   theme list     list available themes
 
-Note: nvim's 'evergarden' maps to 'evergarden-spring' in terminal tools.
-Orchestrator passes the name through unchanged; use per-tool names for
-tools that require them.
+Names are passed through unchanged; every tool knows the same names
+(e.g. evergarden = evergarden-fall, nvim's default variant).
 EOF
 }
 
@@ -30,13 +30,19 @@ case "${1:-}" in
         usage
         ;;
     list)
-        ~/.config/tmux/switch-theme.sh list
+        awk -F'\t' '!/^#/ && NF == 2 { print $1 }' "$REGISTRY"
         ;;
     current)
         cat "$STATE_FILE" 2>/dev/null
         ;;
     *)
         NAME="$1"
+        # Reject before touching anything: an unknown name in the state file
+        # would also break tmux and Neovim on their next start
+        if ! awk -F'\t' -v n="$NAME" '!/^#/ && $1 == n { found = 1 } END { exit !found }' "$REGISTRY"; then
+            echo "theme: unknown theme '$NAME' (see: theme list; add it to $REGISTRY)" >&2
+            exit 1
+        fi
         mkdir -p "$(dirname "$STATE_FILE")"
         echo "$NAME" > "$STATE_FILE"
 
@@ -44,11 +50,17 @@ case "${1:-}" in
         ~/.config/tmux/switch-theme.sh "$NAME" >/dev/null 2>&1 || echo "  warn: tmux switch failed"
         ~/.config/ghostty/switch-theme.sh "$NAME" >/dev/null 2>&1 || echo "  warn: ghostty switch failed"
         ~/.config/herdr-app/switch-theme.sh "$NAME" >/dev/null 2>&1 || echo "  warn: herdr switch failed"
+        ~/.claude/switch-theme.sh "$NAME" >/dev/null 2>&1 || echo "  warn: claude code switch failed"
 
         # Nudge any running Neovim instances (Neovim 0.11+ removed --serverlist;
         # find sockets via filesystem). Dead sockets fail harmlessly.
+        # THEME_ORIGIN is the server of the Neovim that asked for this switch;
+        # it already shows the theme. (Not $NVIM: that's also set inside
+        # :terminal, where the hosting Neovim does still need the nudge.)
         for socket in "$TMPDIR/nvim.$USER"/*/nvim.*.0; do
             [ -S "$socket" ] || continue
+            # -ef (same file), not string equality: $TMPDIR may end in / and give //
+            [ -n "${THEME_ORIGIN:-}" ] && [ "$socket" -ef "$THEME_ORIGIN" ] && continue
             nvim --server "$socket" --remote-send "<C-\\><C-n>:colorscheme $NAME<CR>" 2>/dev/null || true
         done
 

@@ -9,86 +9,25 @@ CONFIG_FILE="$SCRIPT_DIR/theme.conf"
 # Absolute path for theme files (Ghostty accepts absolute paths for `theme =`)
 THEMES_DIR="$(cd "$SCRIPT_DIR" && pwd)/themes"
 
-# Function to map Neovim-friendly names to Ghostty theme names
-# Built-in themes return a name; custom themes return an absolute file path.
+REGISTRY="$HOME/.config/theme/themes.tsv"
+
+# Map a theme name to Ghostty's theme via the registry (name<TAB>ghostty).
+# *.conf entries are our own files (absolute path); others are Ghostty built-ins.
+# Unregistered names pass through, so any Ghostty theme name works directly.
 map_theme() {
-    case "$1" in
-        "ember") echo "$THEMES_DIR/ember.conf" ;;
-        "ember-soft") echo "$THEMES_DIR/ember-soft.conf" ;;
-        "ember-light") echo "$THEMES_DIR/ember-light.conf" ;;
-        "everforest") echo "Everforest Dark Hard" ;;
-        "everforest-dark-hard") echo "Everforest Dark Hard" ;;
-        "everforest-dark-medium") echo "Everforest Dark Med" ;;
-        "everforest-dark-soft") echo "Everforest Dark Soft" ;;
-        "everforest-light-hard") echo "Everforest Light Hard" ;;
-        "everforest-light-medium") echo "Everforest Light Med" ;;
-        "everforest-light-soft") echo "Everforest Light Soft" ;;
-        "nightfox") echo "Nightfox" ;;
-        "dayfox") echo "Dayfox" ;;
-        "dawnfox") echo "Dawnfox" ;;
-        "duskfox") echo "Duskfox" ;;
-        "nordfox") echo "Nordfox" ;;
-        "terafox") echo "Terafox" ;;
-        "carbonfox") echo "Carbonfox" ;;
-        "evergarden"|"evergarden-spring") echo "Everforest Dark Hard" ;;  # Ghostty doesn't have evergarden
-        "catppuccin-mocha") echo "Catppuccin Mocha" ;;
-        "catppuccin-macchiato") echo "Catppuccin Macchiato" ;;
-        "catppuccin-frappe") echo "Catppuccin Frappe" ;;
-        "catppuccin-latte") echo "Catppuccin Latte" ;;
-        "tokyonight") echo "TokyoNight" ;;
-        "tokyonight-storm") echo "TokyoNight Storm" ;;
-        "tokyonight-day") echo "TokyoNight Day" ;;
-        "gruvbox-dark") echo "Gruvbox Dark" ;;
-        "gruvbox-light") echo "Gruvbox Light" ;;
-        "nord") echo "Nord" ;;
-        "rose-pine") echo "Rose Pine" ;;
-        "rose-pine-dawn") echo "Rose Pine Dawn" ;;
-        "rose-pine-moon") echo "Rose Pine Moon" ;;
-        "dracula") echo "Dracula" ;;
-        "kanagawa") echo "Kanagawa Wave" ;;
-        "miasma") echo "Miasma" ;;
-        "sonokai") echo "Sonokai" ;;
-        *) echo "$1" ;;  # Return as-is if no mapping found
+    local target
+    target=$(awk -F'\t' -v n="$1" '!/^#/ && $1 == n { print $2; exit }' "$REGISTRY" 2>/dev/null)
+    case "$target" in
+        "") echo "$1" ;;
+        *.conf) echo "$THEMES_DIR/$target" ;;
+        *) echo "$target" ;;
     esac
 }
 
 # Function to list available mapped themes
 list_themes() {
-    echo "Available theme shortcuts:"
-    echo "  ember -> $THEMES_DIR/ember.conf (custom)"
-    echo "  ember-soft -> $THEMES_DIR/ember-soft.conf (custom)"
-    echo "  ember-light -> $THEMES_DIR/ember-light.conf (custom)"
-    echo "  everforest -> Everforest Dark Hard"
-    echo "  everforest-dark-hard -> Everforest Dark Hard"
-    echo "  everforest-dark-medium -> Everforest Dark Med"
-    echo "  everforest-dark-soft -> Everforest Dark Soft"
-    echo "  everforest-light-hard -> Everforest Light Hard"
-    echo "  everforest-light-medium -> Everforest Light Med"
-    echo "  everforest-light-soft -> Everforest Light Soft"
-    echo "  nightfox -> Nightfox"
-    echo "  dayfox -> Dayfox"
-    echo "  dawnfox -> Dawnfox"
-    echo "  duskfox -> Duskfox"
-    echo "  nordfox -> Nordfox"
-    echo "  terafox -> Terafox"
-    echo "  carbonfox -> Carbonfox"
-    echo "  catppuccin-mocha -> Catppuccin Mocha"
-    echo "  catppuccin-macchiato -> Catppuccin Macchiato"
-    echo "  catppuccin-frappe -> Catppuccin Frappe"
-    echo "  catppuccin-latte -> Catppuccin Latte"
-    echo "  tokyonight -> TokyoNight"
-    echo "  tokyonight-storm -> TokyoNight Storm"
-    echo "  tokyonight-day -> TokyoNight Day"
-    echo "  gruvbox-dark -> Gruvbox Dark"
-    echo "  gruvbox-light -> Gruvbox Light"
-    echo "  nord -> Nord"
-    echo "  rose-pine -> Rose Pine"
-    echo "  rose-pine-dawn -> Rose Pine Dawn"
-    echo "  rose-pine-moon -> Rose Pine Moon"
-    echo "  dracula -> Dracula"
-    echo "  kanagawa -> Kanagawa Wave"
-    echo "  miasma -> Miasma"
-    echo "  sonokai -> Sonokai"
+    echo "Available theme shortcuts (from $REGISTRY):"
+    awk -F'\t' '!/^#/ && NF == 2 { printf "  %s -> %s\n", $1, $2 }' "$REGISTRY"
     echo ""
     echo "You can also use any Ghostty theme name directly."
     echo "Run: /Applications/Ghostty.app/Contents/MacOS/ghostty +list-themes"

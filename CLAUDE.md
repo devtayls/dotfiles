@@ -19,9 +19,11 @@ Primary interface is **go-task** (`Taskfile.yml` at repo root). Run `task --list
 - `task test [-- <name>]` - Swap live symlinks to a worktree or path for testing
 - `task herdr-sync` - Sync Herdr app themes and terminal settings (font, opacity, padding, option-as-alt) from Ghostty config; only adds keys, never removes
 - `task herdr-sync:dry-run` - Preview what `herdr-sync` would change
+- `task claude-themes` - Rebuild Claude Code custom themes in `~/.claude/themes/` from Herdr's theme JSONs (run after `herdr-sync` when adding a theme); select with `/theme` in Claude Code
+- `task theme:check` - Snapshot test for the theme system: runs `theme` and nvim's ColorScheme sync for every known theme name in a sandboxed `$HOME` with live apps stubbed, diffs against `.tests/theme/snapshot.txt`. Run before and after any theme-system change; `task theme:snapshot` accepts an intended change (review the diff first)
 
 Standalone scripts in `dots/.local/bin/` (not surfaced via task):
-- `theme` - Switch terminal theme across nvim/tmux/ghostty/Herdr app
+- `theme` - Switch terminal theme across nvim/tmux/ghostty/Herdr app/Claude Code. The only thing that switches tools or writes `~/.local/state/theme/current`; nvim's ColorScheme autocmd hands off to it. Accepts only names in the registry `dots/.config/theme/themes.tsv` (`name<TAB>ghostty palette`), which Ghostty, nvim, `theme list` and the Herdr sync all read. Adding a theme: registry line, then `tmux/themes/<name>.conf`, an nvim colorscheme `<name>`, `task herdr-sync`, `task claude-themes`; `task theme:check` lists gaps under "theme coverage"
 - `wt-clean` - Interactive fzf picker to prune stale `*__worktrees/` dirs
 - `dots-restore` / `dots-status` / `dots-test` - Underlying scripts wrapped by `task`; share state via `dots-common.sh`
 
@@ -59,7 +61,7 @@ Top-level directories (stow packages):
 - `zsh/` - Zsh with oh-my-zsh and powerlevel10k
 - `git/` - Git configuration and global gitignore
 - `ghostty/` - Ghostty terminal emulator (current terminal)
-- `herdr-app/` - Herdr desktop app `settings.json`, `keys.json`, the personal `layouts/taylor.json` (clone of shipped `main`: foldable sidebar lists, PR panel, tmux-style bottom bar, no pane headers) and personal mods: `my-side` (clone of `sheet-side` with fold chevrons), `prs` (PostHog's PR panel from github.com/PostHog/herdr, with fold chevron) and `tmux-bar` (bottom bar using `~/.config/tmux/themes/<theme>.conf` colours). Mods are linked as whole folders by `task stow` (`.stow-local-ignore` skips `mods/`), because Herdr refuses imports that resolve outside a mod's folder. Everything else in `~/.config/herdr-app/` is shipped or app state. Also theme scripts: `switch-theme.sh` (called by `theme` and nvim's theme sync) and `sync-themes.py` (rebuilds `~/.config/herdr-app/themes/*.json` from Ghostty's `switch-theme.sh` map; rerun after adding a theme there)
+- `herdr-app/` - Herdr desktop app `settings.json`, `keys.json`, the personal `layouts/taylor.json` (clone of shipped `main`: foldable sidebar lists, PR panel, tmux-style bottom bar, no pane headers) and personal mods: `my-side` (clone of `sheet-side` with fold chevrons), `prs` (PostHog's PR panel from github.com/PostHog/herdr, with fold chevron) and `tmux-bar` (bottom bar using `~/.config/tmux/themes/<theme>.conf` colours). Mods are linked as whole folders by `task stow` (`.stow-local-ignore` skips `mods/`), because Herdr refuses imports that resolve outside a mod's folder. Everything else in `~/.config/herdr-app/` is shipped or app state. Also theme scripts: `switch-theme.sh` (called by `theme` and nvim's theme sync) and `sync-themes.py` (rebuilds `~/.config/herdr-app/themes/*.json` from the theme registry's Ghostty palettes; rerun after adding a theme)
 - `mise/` - Mise version manager configuration
 - `dots/` - Custom dotfiles management script
 

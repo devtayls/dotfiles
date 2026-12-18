@@ -43,6 +43,30 @@ tasks:
       - task: herdr-sync
         vars: { FLAGS: --dry-run }
 
+  claude-themes:
+    desc: "Build Claude Code custom themes (~/.claude/themes) from Herdr app themes"
+    dir: '{{.DOTFILES_DIR}}/claude-code/.claude'
+    cmds:
+      - ./sync-themes.py {{.FLAGS}}
+
+  claude-themes:dry-run:
+    desc: "Preview what claude-themes would write"
+    cmds:
+      - task: claude-themes
+        vars: { FLAGS: --dry-run }
+
+  theme:check:
+    desc: "Snapshot-test the theme system in a sandbox $HOME; fails on any behaviour change"
+    dir: '{{.DOTFILES_DIR}}'
+    cmds:
+      - .tests/theme/snapshot.sh
+
+  theme:snapshot:
+    desc: "Accept current theme-system behaviour as the new snapshot"
+    dir: '{{.DOTFILES_DIR}}'
+    cmds:
+      - .tests/theme/snapshot.sh --update
+
   edit:
     desc: "Open the Taskfile in $EDITOR"
     cmds:

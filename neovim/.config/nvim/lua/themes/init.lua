@@ -1,118 +1,61 @@
 -- Simplified theme system that syncs terminal themes with Neovim colorscheme changes
 local M = {}
 
--- Map Neovim colorscheme names to terminal theme names (when they differ)
-local colorscheme_to_terminal_theme = {
-	dayfox = "dayfox",
-	nightfox = "nightfox",
-	carbonfox = "carbonfox",
-	terafox = "terafox",
-	nordfox = "nordfox",
-	duskfox = "duskfox",
-	dawnfox = "dawnfox",
-	everforest = "everforest",
-	["everforest-dark-hard"] = "everforest-dark-hard",
-	["everforest-dark-medium"] = "everforest-dark-medium",
-	["everforest-dark-soft"] = "everforest-dark-soft",
-	["everforest-light-hard"] = "everforest-light-hard",
-	["everforest-light-medium"] = "everforest-light-medium",
-	["everforest-light-soft"] = "everforest-light-soft",
-	evergarden = "evergarden-spring",
-	["rose-pine"] = "rose-pine",
-	["rose-pine-moon"] = "rose-pine-moon",
-	["rose-pine-dawn"] = "rose-pine-dawn",
-	ember = "ember",
-	["ember-soft"] = "ember-soft",
-	["ember-light"] = "ember-light",
-	miasma = "miasma",
-	sonokai = "sonokai",
-	-- Add more mappings as needed
-}
+-- Names in the theme registry (name<TAB>ghostty); the same name is the nvim
+-- colorscheme. Others (built-ins like "habamax") change only Neovim.
+local function registered_themes()
+	local names = {}
+	local ok, lines = pcall(io.lines, vim.fn.expand("~/.config/theme/themes.tsv"))
+	if not ok then
+		return names
+	end
+	for line in lines do
+		local name = line:match("^([^#\t][^\t]*)\t")
+		if name then
+			names[name] = true
+		end
+	end
+	return names
+end
 
--- Sync terminal theme when Neovim colorscheme changes
+local function state_path()
+	local base = vim.env.XDG_STATE_HOME
+	if base == nil or base == "" then
+		base = vim.fn.expand("~/.local/state")
+	end
+	return base .. "/theme/current"
+end
+
+local function read_state()
+	local f = io.open(state_path(), "r")
+	if not f then
+		return nil
+	end
+	local name = vim.trim(f:read("*a") or "")
+	f:close()
+	return name ~= "" and name or nil
+end
+
+-- Hand a colorscheme change to the `theme` orchestrator, which persists it and
+-- switches every tool (and other Neovims). Skipped when the state already holds
+-- this name: that's `theme` nudging us, or startup re-applying the saved theme.
 local function sync_terminal_theme(colorscheme)
-	-- Only sync terminal themes for colorschemes that have known terminal equivalents
-	-- This prevents errors when using built-in vim colorschemes like "ron", "blue", etc.
-	if not colorscheme_to_terminal_theme[colorscheme] then
+	if not registered_themes()[colorscheme] or read_state() == colorscheme then
 		return
 	end
 
-	local terminal_theme = colorscheme_to_terminal_theme[colorscheme]
-
-	vim.fn.mkdir(vim.fn.expand("~/.local/state/theme"), "p")
-	local f = io.open(vim.fn.expand("~/.local/state/theme/current"), "w")
-	if f then
-		f:write(colorscheme)
-		f:close()
-	end
-
-	-- Switch Ghostty theme (uses built-in Ghostty themes, no file check needed)
-	local ghostty_script = vim.fn.expand("~/dotfiles/ghostty/.config/ghostty/switch-theme.sh")
-	if vim.fn.filereadable(ghostty_script) == 1 then
-		if vim.system then
-			vim.system({ ghostty_script, terminal_theme }, { text = true }, function(obj)
-				if obj.code ~= 0 then
-					vim.schedule(function()
-						vim.notify(
-							"Failed to switch Ghostty theme: " .. (obj.stderr or obj.stdout or ""),
-							vim.log.levels.WARN
-						)
-					end)
-				end
+	-- THEME_ORIGIN tells `theme` not to nudge this Neovim back
+	local opts = { text = true, env = { THEME_ORIGIN = vim.v.servername } }
+	vim.system({ vim.fn.expand("~/.local/bin/theme"), colorscheme }, opts, function(obj)
+		if obj.code ~= 0 then
+			vim.schedule(function()
+				vim.notify(
+					"theme " .. colorscheme .. " failed: " .. (obj.stderr or obj.stdout or ""),
+					vim.log.levels.WARN
+				)
 			end)
-		else
-			-- Fallback for older Neovim versions
-			local cmd = string.format("'%s' '%s' >/dev/null 2>&1 &", ghostty_script, terminal_theme)
-			os.execute(cmd)
 		end
-	end
-
-	-- Switch Herdr desktop app theme (only if theme file exists)
-	local herdr_theme_file = vim.fn.expand("~/.config/herdr-app/themes/" .. terminal_theme .. ".json")
-	local herdr_script = vim.fn.expand("~/dotfiles/herdr-app/.config/herdr-app/switch-theme.sh")
-	if vim.fn.filereadable(herdr_theme_file) == 1 and vim.fn.filereadable(herdr_script) == 1 then
-		if vim.system then
-			vim.system({ herdr_script, terminal_theme }, { text = true }, function(obj)
-				if obj.code ~= 0 then
-					vim.schedule(function()
-						vim.notify(
-							"Failed to switch Herdr theme: " .. (obj.stderr or obj.stdout or ""),
-							vim.log.levels.WARN
-						)
-					end)
-				end
-			end)
-		else
-			local cmd = string.format("'%s' '%s' >/dev/null 2>&1 &", herdr_script, terminal_theme)
-			os.execute(cmd)
-		end
-	end
-
-	-- Switch Tmux theme (only if theme file exists)
-	local tmux_themes_dir = vim.fn.expand("~/dotfiles/tmux/.config/tmux/themes")
-	local tmux_theme_file = tmux_themes_dir .. "/" .. terminal_theme .. ".conf"
-
-	if vim.fn.filereadable(tmux_theme_file) == 1 then
-		local tmux_script = vim.fn.expand("~/dotfiles/tmux/.config/tmux/switch-theme.sh")
-		if vim.fn.filereadable(tmux_script) == 1 then
-			if vim.system then
-				vim.system({ tmux_script, terminal_theme }, { text = true }, function(obj)
-					if obj.code ~= 0 then
-						vim.schedule(function()
-							vim.notify(
-								"Failed to switch Tmux theme: " .. (obj.stderr or obj.stdout or ""),
-								vim.log.levels.WARN
-							)
-						end)
-					end
-				end)
-			else
-				-- Fallback for older Neovim versions
-				local cmd = string.format("'%s' '%s' >/dev/null 2>&1 &", tmux_script, terminal_theme)
-				os.execute(cmd)
-			end
-		end
-	end
+	end)
 end
 
 -- Initialize the theme sync system
@@ -161,21 +104,7 @@ function M.init()
 	end, { desc = "Colorscheme Picker (Telescope)" })
 
 	-- Load persisted theme (falls back to everforest if file missing or invalid)
-	local state_file = vim.fn.expand("$XDG_STATE_HOME/theme/current")
-
-	if vim.env.XDG_STATE_HOME == nil or vim.env.XDG_STATE_HOME == "" then
-		state_file = vim.fn.expand("~/.local/state/theme/current")
-	end
-	local ok, f = pcall(io.open, state_file, "r")
-	local theme = "everforest"
-
-	if ok and f then
-		local content = f:read("*a")
-		f:close()
-		if content and content ~= "" then
-			theme = vim.trim(content)
-		end
-	end
+	local theme = read_state() or "everforest"
 
 	local ok_cs = pcall(vim.cmd.colorscheme, theme)
 	if not ok_cs then

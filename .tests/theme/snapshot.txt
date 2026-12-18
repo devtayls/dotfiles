@@ -1,0 +1,1485 @@
+== build: herdr-app/sync-themes.py
+carbonfox <- Carbonfox
+catppuccin-frappe <- Catppuccin Frappe
+catppuccin-latte <- Catppuccin Latte
+catppuccin-macchiato <- Catppuccin Macchiato
+catppuccin-mocha <- Catppuccin Mocha
+dawnfox <- Dawnfox
+dayfox <- Dayfox
+dracula <- Dracula
+duskfox <- Duskfox
+ember <- ember.conf
+ember-light <- ember-light.conf
+ember-soft <- ember-soft.conf
+everforest <- Everforest Dark Hard
+everforest-dark-hard <- Everforest Dark Hard
+everforest-dark-medium <- Everforest Dark Med
+everforest-dark-soft <- Everforest Dark Soft
+everforest-light-hard <- Everforest Light Hard
+everforest-light-medium <- Everforest Light Med
+everforest-light-soft <- Everforest Light Soft
+evergarden <- evergarden-fall.conf
+evergarden-fall <- evergarden-fall.conf
+evergarden-spring <- evergarden-spring.conf
+evergarden-summer <- evergarden-summer.conf
+evergarden-winter <- evergarden-winter.conf
+gruvbox-dark <- Gruvbox Dark
+gruvbox-light <- Gruvbox Light
+kanagawa <- Kanagawa Wave
+miasma <- Miasma
+nightfox <- Nightfox
+nord <- Nord
+nordfox <- Nordfox
+rose-pine <- Rose Pine
+rose-pine-dawn <- Rose Pine Dawn
+rose-pine-moon <- Rose Pine Moon
+sonokai <- Sonokai
+terafox <- Terafox
+tokyonight <- TokyoNight
+tokyonight-day <- TokyoNight Day
+tokyonight-storm <- TokyoNight Storm
+== build: claude-code/sync-themes.py
+carbonfox (dark) accent #be95ff
+catppuccin-frappe (dark) accent #f4b8e4
+catppuccin-latte (light) accent #dc8a78
+catppuccin-macchiato (dark) accent #f5bde6
+catppuccin-mocha (dark) accent #f5c2e7
+dawnfox (light) accent #907aa9
+dayfox (light) accent #6e33ce
+dracula (dark) accent #ff79c6
+duskfox (dark) accent #c4a7e7
+ember-light (light) accent #b84c30
+ember-soft (dark) accent #e08060
+ember (dark) accent #e08060
+everforest-dark-hard (dark) accent #e69875
+everforest-dark-medium (dark) accent #e69875
+everforest-dark-soft (dark) accent #e69875
+everforest-light-hard (light) accent #f57d26
+everforest-light-medium (light) accent #f57d26
+everforest-light-soft (light) accent #f57d26
+everforest (dark) accent #e69875
+evergarden-fall (dark) accent #f3c0e5
+evergarden-spring (dark) accent #f3c0e5
+evergarden-summer (light) accent #c499b8
+evergarden-winter (dark) accent #f3c0e5
+evergarden (dark) accent #f3c0e5
+gruvbox-dark (dark) accent #b16286
+gruvbox-light (light) accent #b16286
+kanagawa (dark) accent #957fb8
+miasma (dark) accent #bb7744
+nightfox (dark) accent #9d79d6
+nord (dark) accent #b48ead
+nordfox (dark) accent #b48ead
+rose-pine-dawn (light) accent #907aa9
+rose-pine-moon (dark) accent #c4a7e7
+rose-pine (dark) accent #c4a7e7
+sonokai (dark) accent #b39df3
+terafox (dark) accent #ad5c7c
+tokyonight-day (light) accent #3760bf
+tokyonight-storm (dark) accent #bb9af7
+tokyonight (dark) accent #bb9af7
+== generated palettes (sha256/12)
+7e7ab62ece55 .config/herdr-app/themes/carbonfox.json
+bf6cde191a10 .config/herdr-app/themes/catppuccin-frappe.json
+89314847fd6a .config/herdr-app/themes/catppuccin-latte.json
+9c44acea6d5d .config/herdr-app/themes/catppuccin-macchiato.json
+989ac383a08c .config/herdr-app/themes/catppuccin-mocha.json
+eb5d9a6af5f8 .config/herdr-app/themes/dawnfox.json
+11cc46ca0999 .config/herdr-app/themes/dayfox.json
+1ee5dc73536b .config/herdr-app/themes/dracula.json
+d5e49f0f7070 .config/herdr-app/themes/duskfox.json
+ab85fa9471b3 .config/herdr-app/themes/ember-light.json
+7f77803a47c5 .config/herdr-app/themes/ember-soft.json
+d4550cc78dcc .config/herdr-app/themes/ember.json
+9a6be0e45626 .config/herdr-app/themes/everforest-dark-hard.json
+c113976b7bf7 .config/herdr-app/themes/everforest-dark-medium.json
+3c6791f37ad1 .config/herdr-app/themes/everforest-dark-soft.json
+fb471df16fec .config/herdr-app/themes/everforest-light-hard.json
+46c0bcb17d0f .config/herdr-app/themes/everforest-light-medium.json
+d4e604e6d003 .config/herdr-app/themes/everforest-light-soft.json
+9a6be0e45626 .config/herdr-app/themes/everforest.json
+2622e05910d4 .config/herdr-app/themes/evergarden-fall.json
+3f9ec679110d .config/herdr-app/themes/evergarden-spring.json
+2fe524315bf2 .config/herdr-app/themes/evergarden-summer.json
+42c15b13161f .config/herdr-app/themes/evergarden-winter.json
+2622e05910d4 .config/herdr-app/themes/evergarden.json
+f270e38a519f .config/herdr-app/themes/gruvbox-dark.json
+f28f55d7c890 .config/herdr-app/themes/gruvbox-light.json
+05445290f7df .config/herdr-app/themes/kanagawa.json
+d168e085e519 .config/herdr-app/themes/miasma.json
+4073749da3e9 .config/herdr-app/themes/nightfox.json
+dc362ecb5d7c .config/herdr-app/themes/nord.json
+7ac095b158bc .config/herdr-app/themes/nordfox.json
+ca23894e0dac .config/herdr-app/themes/rose-pine-dawn.json
+2be0f3807d8b .config/herdr-app/themes/rose-pine-moon.json
+24236591db45 .config/herdr-app/themes/rose-pine.json
+44036c81b4f6 .config/herdr-app/themes/sonokai.json
+a6700acde1cb .config/herdr-app/themes/terafox.json
+adaa89663de6 .config/herdr-app/themes/tokyonight-day.json
+c525c18c69a1 .config/herdr-app/themes/tokyonight-storm.json
+7948576f0146 .config/herdr-app/themes/tokyonight.json
+f20504d705d9 .claude/themes/carbonfox.json
+67ff458e8191 .claude/themes/catppuccin-frappe.json
+6d5bd891f140 .claude/themes/catppuccin-latte.json
+426ebb94ce7f .claude/themes/catppuccin-macchiato.json
+29ca93ae24d5 .claude/themes/catppuccin-mocha.json
+f950e8e3903f .claude/themes/dawnfox.json
+f58048c48e0b .claude/themes/dayfox.json
+8b49e0a9042d .claude/themes/dracula.json
+8a1fa04beea5 .claude/themes/duskfox.json
+8de0fea87e98 .claude/themes/ember-light.json
+602f7a492dd4 .claude/themes/ember-soft.json
+f1562df4e73c .claude/themes/ember.json
+d7e9e6e8e8af .claude/themes/everforest-dark-hard.json
+b34294c58215 .claude/themes/everforest-dark-medium.json
+d00ed2d8eabc .claude/themes/everforest-dark-soft.json
+c0c00f014102 .claude/themes/everforest-light-hard.json
+4ca6ee73cfdd .claude/themes/everforest-light-medium.json
+f6c53327709d .claude/themes/everforest-light-soft.json
+179e44943d7c .claude/themes/everforest.json
+86c9f0d152a0 .claude/themes/evergarden-fall.json
+933c0adc3df0 .claude/themes/evergarden-spring.json
+cd2ae2d21ec5 .claude/themes/evergarden-summer.json
+539a2ee43950 .claude/themes/evergarden-winter.json
+e79fa484d810 .claude/themes/evergarden.json
+eae6aaef83aa .claude/themes/gruvbox-dark.json
+8779c1681b3b .claude/themes/gruvbox-light.json
+63fac56f406a .claude/themes/kanagawa.json
+c538395a24e7 .claude/themes/miasma.json
+26158e5ca84c .claude/themes/nightfox.json
+cc94c28d8215 .claude/themes/nord.json
+4f342d5e1234 .claude/themes/nordfox.json
+fff50e92f7eb .claude/themes/rose-pine-dawn.json
+4a64acd076e9 .claude/themes/rose-pine-moon.json
+f2b5d20a2fe0 .claude/themes/rose-pine.json
+eba1601c09dc .claude/themes/sonokai.json
+1ac41ec2f7f5 .claude/themes/terafox.json
+0e991347e581 .claude/themes/tokyonight-day.json
+d81ebdc447b7 .claude/themes/tokyonight-storm.json
+0090521ff72b .claude/themes/tokyonight.json
+
+== theme names
+carbonfox
+catppuccin-frappe
+catppuccin-latte
+catppuccin-macchiato
+catppuccin-mocha
+dawnfox
+dayfox
+does-not-exist
+dracula
+duskfox
+ember
+ember-light
+ember-soft
+everforest
+everforest-dark-hard
+everforest-dark-medium
+everforest-dark-soft
+everforest-light-hard
+everforest-light-medium
+everforest-light-soft
+evergarden
+evergarden-fall
+evergarden-spring
+evergarden-summer
+evergarden-winter
+gruvbox-dark
+gruvbox-light
+kanagawa
+miasma
+nightfox
+nord
+nordfox
+rose-pine
+rose-pine-dawn
+rose-pine-moon
+sonokai
+terafox
+tokyonight
+tokyonight-day
+tokyonight-storm
+
+== theme coverage (gaps only)
+does-not-exist: missing registry ghostty tmux nvim herdr claude
+
+== theme list
+ember
+ember-soft
+ember-light
+everforest
+everforest-dark-hard
+everforest-dark-medium
+everforest-dark-soft
+everforest-light-hard
+everforest-light-medium
+everforest-light-soft
+nightfox
+dayfox
+dawnfox
+duskfox
+nordfox
+terafox
+carbonfox
+evergarden
+evergarden-fall
+evergarden-winter
+evergarden-spring
+evergarden-summer
+catppuccin-mocha
+catppuccin-macchiato
+catppuccin-frappe
+catppuccin-latte
+tokyonight
+tokyonight-storm
+tokyonight-day
+gruvbox-dark
+gruvbox-light
+nord
+rose-pine
+rose-pine-dawn
+rose-pine-moon
+dracula
+kanagawa
+miasma
+sonokai
+
+== theme carbonfox
+  out:     switched to: carbonfox
+  state:   carbonfox
+  ghostty: theme = Carbonfox
+  herdr:   appearance=dark
+  herdr-layout-tints: 161616
+  claude:  custom:carbonfox
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/carbonfox.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name carbonfox
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme carbonfox<CR>
+
+== theme catppuccin-frappe
+  out:     switched to: catppuccin-frappe
+  state:   catppuccin-frappe
+  ghostty: theme = Catppuccin Frappe
+  herdr:   appearance=dark
+  herdr-layout-tints: 303446
+  claude:  custom:catppuccin-frappe
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/catppuccin-frappe.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name catppuccin-frappe
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme catppuccin-frappe<CR>
+
+== theme catppuccin-latte
+  out:     switched to: catppuccin-latte
+  state:   catppuccin-latte
+  ghostty: theme = Catppuccin Latte
+  herdr:   appearance=light
+  herdr-layout-tints: eff1f5
+  claude:  custom:catppuccin-latte
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/catppuccin-latte.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name catppuccin-latte
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme catppuccin-latte<CR>
+
+== theme catppuccin-macchiato
+  out:     switched to: catppuccin-macchiato
+  state:   catppuccin-macchiato
+  ghostty: theme = Catppuccin Macchiato
+  herdr:   appearance=dark
+  herdr-layout-tints: 24273a
+  claude:  custom:catppuccin-macchiato
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/catppuccin-macchiato.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name catppuccin-macchiato
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme catppuccin-macchiato<CR>
+
+== theme catppuccin-mocha
+  out:     switched to: catppuccin-mocha
+  state:   catppuccin-mocha
+  ghostty: theme = Catppuccin Mocha
+  herdr:   appearance=dark
+  herdr-layout-tints: 1e1e2e
+  claude:  custom:catppuccin-mocha
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/catppuccin-mocha.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name catppuccin-mocha
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme catppuccin-mocha<CR>
+
+== theme dawnfox
+  out:     switched to: dawnfox
+  state:   dawnfox
+  ghostty: theme = Dawnfox
+  herdr:   appearance=light
+  herdr-layout-tints: faf4ed
+  claude:  custom:dawnfox
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/dawnfox.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name dawnfox
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme dawnfox<CR>
+
+== theme dayfox
+  out:     switched to: dayfox
+  state:   dayfox
+  ghostty: theme = Dayfox
+  herdr:   appearance=light
+  herdr-layout-tints: f6f2ee
+  claude:  custom:dayfox
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/dayfox.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name dayfox
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme dayfox<CR>
+
+== theme does-not-exist
+  out:     theme: unknown theme 'does-not-exist' (see: theme list; add it to <SANDBOX>/home/.config/theme/themes.tsv)
+  state:   dayfox
+  ghostty: theme = Dayfox
+  herdr:   appearance=light
+  herdr-layout-tints: f6f2ee
+  claude:  custom:dayfox
+
+== theme dracula
+  out:     switched to: dracula
+  state:   dracula
+  ghostty: theme = Dracula
+  herdr:   appearance=dark
+  herdr-layout-tints: 282a36
+  claude:  custom:dracula
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/dracula.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name dracula
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme dracula<CR>
+
+== theme duskfox
+  out:     switched to: duskfox
+  state:   duskfox
+  ghostty: theme = Duskfox
+  herdr:   appearance=dark
+  herdr-layout-tints: 232136
+  claude:  custom:duskfox
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/duskfox.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name duskfox
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme duskfox<CR>
+
+== theme ember
+  out:     switched to: ember
+  state:   ember
+  ghostty: theme = <SANDBOX>/home/.config/ghostty/themes/ember.conf
+  herdr:   appearance=dark
+  herdr-layout-tints: 1c1b19
+  claude:  custom:ember
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/ember.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name ember
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme ember<CR>
+
+== theme ember-light
+  out:     switched to: ember-light
+  state:   ember-light
+  ghostty: theme = <SANDBOX>/home/.config/ghostty/themes/ember-light.conf
+  herdr:   appearance=light
+  herdr-layout-tints: e6dac4
+  claude:  custom:ember-light
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/ember-light.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name ember-light
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme ember-light<CR>
+
+== theme ember-soft
+  out:     switched to: ember-soft
+  state:   ember-soft
+  ghostty: theme = <SANDBOX>/home/.config/ghostty/themes/ember-soft.conf
+  herdr:   appearance=dark
+  herdr-layout-tints: 242320
+  claude:  custom:ember-soft
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/ember-soft.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name ember-soft
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme ember-soft<CR>
+
+== theme everforest
+  out:     switched to: everforest
+  state:   everforest
+  ghostty: theme = Everforest Dark Hard
+  herdr:   appearance=dark
+  herdr-layout-tints: 1e2326
+  claude:  custom:everforest
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/everforest.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name everforest
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme everforest<CR>
+
+== theme everforest-dark-hard
+  out:     switched to: everforest-dark-hard
+  state:   everforest-dark-hard
+  ghostty: theme = Everforest Dark Hard
+  herdr:   appearance=dark
+  herdr-layout-tints: 1e2326
+  claude:  custom:everforest-dark-hard
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/everforest-dark-hard.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name everforest-dark-hard
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme everforest-dark-hard<CR>
+
+== theme everforest-dark-medium
+  out:     switched to: everforest-dark-medium
+  state:   everforest-dark-medium
+  ghostty: theme = Everforest Dark Med
+  herdr:   appearance=dark
+  herdr-layout-tints: 232a2e
+  claude:  custom:everforest-dark-medium
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/everforest-dark-medium.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name everforest-dark-medium
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme everforest-dark-medium<CR>
+
+== theme everforest-dark-soft
+  out:     switched to: everforest-dark-soft
+  state:   everforest-dark-soft
+  ghostty: theme = Everforest Dark Soft
+  herdr:   appearance=dark
+  herdr-layout-tints: 293136
+  claude:  custom:everforest-dark-soft
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/everforest-dark-soft.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name everforest-dark-soft
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme everforest-dark-soft<CR>
+
+== theme everforest-light-hard
+  out:     switched to: everforest-light-hard
+  state:   everforest-light-hard
+  ghostty: theme = Everforest Light Hard
+  herdr:   appearance=light
+  herdr-layout-tints: f2efdf
+  claude:  custom:everforest-light-hard
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/everforest-light-hard.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name everforest-light-hard
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme everforest-light-hard<CR>
+
+== theme everforest-light-medium
+  out:     switched to: everforest-light-medium
+  state:   everforest-light-medium
+  ghostty: theme = Everforest Light Med
+  herdr:   appearance=light
+  herdr-layout-tints: efebd4
+  claude:  custom:everforest-light-medium
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/everforest-light-medium.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name everforest-light-medium
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme everforest-light-medium<CR>
+
+== theme everforest-light-soft
+  out:     switched to: everforest-light-soft
+  state:   everforest-light-soft
+  ghostty: theme = Everforest Light Soft
+  herdr:   appearance=light
+  herdr-layout-tints: e5dfc5
+  claude:  custom:everforest-light-soft
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/everforest-light-soft.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name everforest-light-soft
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme everforest-light-soft<CR>
+
+== theme evergarden
+  out:     switched to: evergarden
+  state:   evergarden
+  ghostty: theme = <SANDBOX>/home/.config/ghostty/themes/evergarden-fall.conf
+  herdr:   appearance=dark
+  herdr-layout-tints: 232a2e
+  claude:  custom:evergarden
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/evergarden.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name evergarden
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme evergarden<CR>
+
+== theme evergarden-fall
+  out:     switched to: evergarden-fall
+  state:   evergarden-fall
+  ghostty: theme = <SANDBOX>/home/.config/ghostty/themes/evergarden-fall.conf
+  herdr:   appearance=dark
+  herdr-layout-tints: 232a2e
+  claude:  custom:evergarden-fall
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/evergarden-fall.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name evergarden-fall
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme evergarden-fall<CR>
+
+== theme evergarden-spring
+  out:     switched to: evergarden-spring
+  state:   evergarden-spring
+  ghostty: theme = <SANDBOX>/home/.config/ghostty/themes/evergarden-spring.conf
+  herdr:   appearance=dark
+  herdr-layout-tints: 2b3438
+  claude:  custom:evergarden-spring
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/evergarden-spring.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name evergarden-spring
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme evergarden-spring<CR>
+
+== theme evergarden-summer
+  out:     switched to: evergarden-summer
+  state:   evergarden-summer
+  ghostty: theme = <SANDBOX>/home/.config/ghostty/themes/evergarden-summer.conf
+  herdr:   appearance=light
+  herdr-layout-tints: f5efe6
+  claude:  custom:evergarden-summer
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/evergarden-summer.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name evergarden-summer
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme evergarden-summer<CR>
+
+== theme evergarden-winter
+  out:     switched to: evergarden-winter
+  state:   evergarden-winter
+  ghostty: theme = <SANDBOX>/home/.config/ghostty/themes/evergarden-winter.conf
+  herdr:   appearance=dark
+  herdr-layout-tints: 1e2528
+  claude:  custom:evergarden-winter
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/evergarden-winter.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name evergarden-winter
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme evergarden-winter<CR>
+
+== theme gruvbox-dark
+  out:     switched to: gruvbox-dark
+  state:   gruvbox-dark
+  ghostty: theme = Gruvbox Dark
+  herdr:   appearance=dark
+  herdr-layout-tints: 282828
+  claude:  custom:gruvbox-dark
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/gruvbox-dark.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name gruvbox-dark
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme gruvbox-dark<CR>
+
+== theme gruvbox-light
+  out:     switched to: gruvbox-light
+  state:   gruvbox-light
+  ghostty: theme = Gruvbox Light
+  herdr:   appearance=light
+  herdr-layout-tints: fbf1c7
+  claude:  custom:gruvbox-light
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/gruvbox-light.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name gruvbox-light
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme gruvbox-light<CR>
+
+== theme kanagawa
+  out:     switched to: kanagawa
+  state:   kanagawa
+  ghostty: theme = Kanagawa Wave
+  herdr:   appearance=dark
+  herdr-layout-tints: 1f1f28
+  claude:  custom:kanagawa
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/kanagawa.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name kanagawa
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme kanagawa<CR>
+
+== theme miasma
+  out:     switched to: miasma
+  state:   miasma
+  ghostty: theme = Miasma
+  herdr:   appearance=dark
+  herdr-layout-tints: 222222
+  claude:  custom:miasma
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/miasma.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name miasma
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme miasma<CR>
+
+== theme nightfox
+  out:     switched to: nightfox
+  state:   nightfox
+  ghostty: theme = Nightfox
+  herdr:   appearance=dark
+  herdr-layout-tints: 192330
+  claude:  custom:nightfox
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/nightfox.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name nightfox
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme nightfox<CR>
+
+== theme nord
+  out:     switched to: nord
+  state:   nord
+  ghostty: theme = Nord
+  herdr:   appearance=dark
+  herdr-layout-tints: 2e3440
+  claude:  custom:nord
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/nord.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name nord
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme nord<CR>
+
+== theme nordfox
+  out:     switched to: nordfox
+  state:   nordfox
+  ghostty: theme = Nordfox
+  herdr:   appearance=dark
+  herdr-layout-tints: 2e3440
+  claude:  custom:nordfox
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/nordfox.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name nordfox
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme nordfox<CR>
+
+== theme rose-pine
+  out:     switched to: rose-pine
+  state:   rose-pine
+  ghostty: theme = Rose Pine
+  herdr:   appearance=dark
+  herdr-layout-tints: 191724
+  claude:  custom:rose-pine
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/rose-pine.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name rose-pine
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme rose-pine<CR>
+
+== theme rose-pine-dawn
+  out:     switched to: rose-pine-dawn
+  state:   rose-pine-dawn
+  ghostty: theme = Rose Pine Dawn
+  herdr:   appearance=light
+  herdr-layout-tints: faf4ed
+  claude:  custom:rose-pine-dawn
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/rose-pine-dawn.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name rose-pine-dawn
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme rose-pine-dawn<CR>
+
+== theme rose-pine-moon
+  out:     switched to: rose-pine-moon
+  state:   rose-pine-moon
+  ghostty: theme = Rose Pine Moon
+  herdr:   appearance=dark
+  herdr-layout-tints: 232136
+  claude:  custom:rose-pine-moon
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/rose-pine-moon.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name rose-pine-moon
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme rose-pine-moon<CR>
+
+== theme sonokai
+  out:     switched to: sonokai
+  state:   sonokai
+  ghostty: theme = Sonokai
+  herdr:   appearance=dark
+  herdr-layout-tints: 2c2e34
+  claude:  custom:sonokai
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/sonokai.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name sonokai
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme sonokai<CR>
+
+== theme terafox
+  out:     switched to: terafox
+  state:   terafox
+  ghostty: theme = Terafox
+  herdr:   appearance=dark
+  herdr-layout-tints: 152528
+  claude:  custom:terafox
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/terafox.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name terafox
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme terafox<CR>
+
+== theme tokyonight
+  out:     switched to: tokyonight
+  state:   tokyonight
+  ghostty: theme = TokyoNight
+  herdr:   appearance=dark
+  herdr-layout-tints: 1a1b26
+  claude:  custom:tokyonight
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/tokyonight.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name tokyonight
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme tokyonight<CR>
+
+== theme tokyonight-day
+  out:     switched to: tokyonight-day
+  state:   tokyonight-day
+  ghostty: theme = TokyoNight Day
+  herdr:   appearance=light
+  herdr-layout-tints: e1e2e7
+  claude:  custom:tokyonight-day
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/tokyonight-day.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name tokyonight-day
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme tokyonight-day<CR>
+
+== theme tokyonight-storm
+  out:     switched to: tokyonight-storm
+  state:   tokyonight-storm
+  ghostty: theme = TokyoNight Storm
+  herdr:   appearance=dark
+  herdr-layout-tints: 24283b
+  claude:  custom:tokyonight-storm
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/tokyonight-storm.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name tokyonight-storm
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme tokyonight-storm<CR>
+
+== nvim startup (state: ember)
+  state:   ember
+  ghostty: theme = <SANDBOX>/home/.config/ghostty/themes/ember.conf
+  herdr:   appearance=dark
+  herdr-layout-tints: 1c1b19
+  claude:  custom:ember
+
+== nvim :colorscheme carbonfox
+  state:   carbonfox
+  ghostty: theme = Carbonfox
+  herdr:   appearance=dark
+  herdr-layout-tints: 161616
+  claude:  custom:carbonfox
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/carbonfox.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name carbonfox
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme carbonfox<CR>
+
+== nvim :colorscheme catppuccin-frappe
+  state:   catppuccin-frappe
+  ghostty: theme = Catppuccin Frappe
+  herdr:   appearance=dark
+  herdr-layout-tints: 303446
+  claude:  custom:catppuccin-frappe
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/catppuccin-frappe.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name catppuccin-frappe
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme catppuccin-frappe<CR>
+
+== nvim :colorscheme catppuccin-latte
+  state:   catppuccin-latte
+  ghostty: theme = Catppuccin Latte
+  herdr:   appearance=light
+  herdr-layout-tints: eff1f5
+  claude:  custom:catppuccin-latte
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/catppuccin-latte.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name catppuccin-latte
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme catppuccin-latte<CR>
+
+== nvim :colorscheme catppuccin-macchiato
+  state:   catppuccin-macchiato
+  ghostty: theme = Catppuccin Macchiato
+  herdr:   appearance=dark
+  herdr-layout-tints: 24273a
+  claude:  custom:catppuccin-macchiato
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/catppuccin-macchiato.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name catppuccin-macchiato
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme catppuccin-macchiato<CR>
+
+== nvim :colorscheme catppuccin-mocha
+  state:   catppuccin-mocha
+  ghostty: theme = Catppuccin Mocha
+  herdr:   appearance=dark
+  herdr-layout-tints: 1e1e2e
+  claude:  custom:catppuccin-mocha
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/catppuccin-mocha.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name catppuccin-mocha
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme catppuccin-mocha<CR>
+
+== nvim :colorscheme dawnfox
+  state:   dawnfox
+  ghostty: theme = Dawnfox
+  herdr:   appearance=light
+  herdr-layout-tints: faf4ed
+  claude:  custom:dawnfox
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/dawnfox.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name dawnfox
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme dawnfox<CR>
+
+== nvim :colorscheme dayfox
+  state:   dayfox
+  ghostty: theme = Dayfox
+  herdr:   appearance=light
+  herdr-layout-tints: f6f2ee
+  claude:  custom:dayfox
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/dayfox.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name dayfox
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme dayfox<CR>
+
+== nvim :colorscheme does-not-exist
+  nvim:    Error in command line:
+  nvim:    E185: Cannot find color scheme 'does-not-exist'
+  state:   dayfox
+  ghostty: theme = Dayfox
+  herdr:   appearance=light
+  herdr-layout-tints: f6f2ee
+  claude:  custom:dayfox
+
+== nvim :colorscheme dracula
+  state:   dracula
+  ghostty: theme = Dracula
+  herdr:   appearance=dark
+  herdr-layout-tints: 282a36
+  claude:  custom:dracula
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/dracula.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name dracula
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme dracula<CR>
+
+== nvim :colorscheme duskfox
+  state:   duskfox
+  ghostty: theme = Duskfox
+  herdr:   appearance=dark
+  herdr-layout-tints: 232136
+  claude:  custom:duskfox
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/duskfox.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name duskfox
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme duskfox<CR>
+
+== nvim :colorscheme ember
+  state:   ember
+  ghostty: theme = <SANDBOX>/home/.config/ghostty/themes/ember.conf
+  herdr:   appearance=dark
+  herdr-layout-tints: 1c1b19
+  claude:  custom:ember
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/ember.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name ember
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme ember<CR>
+
+== nvim :colorscheme ember-light
+  state:   ember-light
+  ghostty: theme = <SANDBOX>/home/.config/ghostty/themes/ember-light.conf
+  herdr:   appearance=light
+  herdr-layout-tints: e6dac4
+  claude:  custom:ember-light
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/ember-light.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name ember-light
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme ember-light<CR>
+
+== nvim :colorscheme ember-soft
+  state:   ember-soft
+  ghostty: theme = <SANDBOX>/home/.config/ghostty/themes/ember-soft.conf
+  herdr:   appearance=dark
+  herdr-layout-tints: 242320
+  claude:  custom:ember-soft
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/ember-soft.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name ember-soft
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme ember-soft<CR>
+
+== nvim :colorscheme everforest
+  state:   everforest
+  ghostty: theme = Everforest Dark Hard
+  herdr:   appearance=dark
+  herdr-layout-tints: 1e2326
+  claude:  custom:everforest
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/everforest.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name everforest
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme everforest<CR>
+
+== nvim :colorscheme everforest-dark-hard
+  state:   everforest-dark-hard
+  ghostty: theme = Everforest Dark Hard
+  herdr:   appearance=dark
+  herdr-layout-tints: 1e2326
+  claude:  custom:everforest-dark-hard
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/everforest-dark-hard.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name everforest-dark-hard
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme everforest-dark-hard<CR>
+
+== nvim :colorscheme everforest-dark-medium
+  state:   everforest-dark-medium
+  ghostty: theme = Everforest Dark Med
+  herdr:   appearance=dark
+  herdr-layout-tints: 232a2e
+  claude:  custom:everforest-dark-medium
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/everforest-dark-medium.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name everforest-dark-medium
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme everforest-dark-medium<CR>
+
+== nvim :colorscheme everforest-dark-soft
+  state:   everforest-dark-soft
+  ghostty: theme = Everforest Dark Soft
+  herdr:   appearance=dark
+  herdr-layout-tints: 293136
+  claude:  custom:everforest-dark-soft
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/everforest-dark-soft.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name everforest-dark-soft
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme everforest-dark-soft<CR>
+
+== nvim :colorscheme everforest-light-hard
+  state:   everforest-light-hard
+  ghostty: theme = Everforest Light Hard
+  herdr:   appearance=light
+  herdr-layout-tints: f2efdf
+  claude:  custom:everforest-light-hard
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/everforest-light-hard.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name everforest-light-hard
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme everforest-light-hard<CR>
+
+== nvim :colorscheme everforest-light-medium
+  state:   everforest-light-medium
+  ghostty: theme = Everforest Light Med
+  herdr:   appearance=light
+  herdr-layout-tints: efebd4
+  claude:  custom:everforest-light-medium
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/everforest-light-medium.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name everforest-light-medium
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme everforest-light-medium<CR>
+
+== nvim :colorscheme everforest-light-soft
+  state:   everforest-light-soft
+  ghostty: theme = Everforest Light Soft
+  herdr:   appearance=light
+  herdr-layout-tints: e5dfc5
+  claude:  custom:everforest-light-soft
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/everforest-light-soft.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name everforest-light-soft
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme everforest-light-soft<CR>
+
+== nvim :colorscheme evergarden
+  state:   evergarden
+  ghostty: theme = <SANDBOX>/home/.config/ghostty/themes/evergarden-fall.conf
+  herdr:   appearance=dark
+  herdr-layout-tints: 232a2e
+  claude:  custom:evergarden
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/evergarden.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name evergarden
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme evergarden<CR>
+
+== nvim :colorscheme evergarden-fall
+  state:   evergarden-fall
+  ghostty: theme = <SANDBOX>/home/.config/ghostty/themes/evergarden-fall.conf
+  herdr:   appearance=dark
+  herdr-layout-tints: 232a2e
+  claude:  custom:evergarden-fall
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/evergarden-fall.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name evergarden-fall
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme evergarden-fall<CR>
+
+== nvim :colorscheme evergarden-spring
+  state:   evergarden-spring
+  ghostty: theme = <SANDBOX>/home/.config/ghostty/themes/evergarden-spring.conf
+  herdr:   appearance=dark
+  herdr-layout-tints: 2b3438
+  claude:  custom:evergarden-spring
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/evergarden-spring.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name evergarden-spring
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme evergarden-spring<CR>
+
+== nvim :colorscheme evergarden-summer
+  state:   evergarden-summer
+  ghostty: theme = <SANDBOX>/home/.config/ghostty/themes/evergarden-summer.conf
+  herdr:   appearance=light
+  herdr-layout-tints: f5efe6
+  claude:  custom:evergarden-summer
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/evergarden-summer.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name evergarden-summer
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme evergarden-summer<CR>
+
+== nvim :colorscheme evergarden-winter
+  state:   evergarden-winter
+  ghostty: theme = <SANDBOX>/home/.config/ghostty/themes/evergarden-winter.conf
+  herdr:   appearance=dark
+  herdr-layout-tints: 1e2528
+  claude:  custom:evergarden-winter
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/evergarden-winter.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name evergarden-winter
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme evergarden-winter<CR>
+
+== nvim :colorscheme gruvbox-dark
+  state:   gruvbox-dark
+  ghostty: theme = Gruvbox Dark
+  herdr:   appearance=dark
+  herdr-layout-tints: 282828
+  claude:  custom:gruvbox-dark
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/gruvbox-dark.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name gruvbox-dark
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme gruvbox-dark<CR>
+
+== nvim :colorscheme gruvbox-light
+  state:   gruvbox-light
+  ghostty: theme = Gruvbox Light
+  herdr:   appearance=light
+  herdr-layout-tints: fbf1c7
+  claude:  custom:gruvbox-light
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/gruvbox-light.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name gruvbox-light
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme gruvbox-light<CR>
+
+== nvim :colorscheme kanagawa
+  state:   kanagawa
+  ghostty: theme = Kanagawa Wave
+  herdr:   appearance=dark
+  herdr-layout-tints: 1f1f28
+  claude:  custom:kanagawa
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/kanagawa.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name kanagawa
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme kanagawa<CR>
+
+== nvim :colorscheme miasma
+  state:   miasma
+  ghostty: theme = Miasma
+  herdr:   appearance=dark
+  herdr-layout-tints: 222222
+  claude:  custom:miasma
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/miasma.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name miasma
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme miasma<CR>
+
+== nvim :colorscheme nightfox
+  state:   nightfox
+  ghostty: theme = Nightfox
+  herdr:   appearance=dark
+  herdr-layout-tints: 192330
+  claude:  custom:nightfox
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/nightfox.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name nightfox
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme nightfox<CR>
+
+== nvim :colorscheme nord
+  state:   nord
+  ghostty: theme = Nord
+  herdr:   appearance=dark
+  herdr-layout-tints: 2e3440
+  claude:  custom:nord
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/nord.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name nord
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme nord<CR>
+
+== nvim :colorscheme nordfox
+  state:   nordfox
+  ghostty: theme = Nordfox
+  herdr:   appearance=dark
+  herdr-layout-tints: 2e3440
+  claude:  custom:nordfox
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/nordfox.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name nordfox
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme nordfox<CR>
+
+== nvim :colorscheme rose-pine
+  state:   rose-pine
+  ghostty: theme = Rose Pine
+  herdr:   appearance=dark
+  herdr-layout-tints: 191724
+  claude:  custom:rose-pine
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/rose-pine.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name rose-pine
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme rose-pine<CR>
+
+== nvim :colorscheme rose-pine-dawn
+  state:   rose-pine-dawn
+  ghostty: theme = Rose Pine Dawn
+  herdr:   appearance=light
+  herdr-layout-tints: faf4ed
+  claude:  custom:rose-pine-dawn
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/rose-pine-dawn.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name rose-pine-dawn
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme rose-pine-dawn<CR>
+
+== nvim :colorscheme rose-pine-moon
+  state:   rose-pine-moon
+  ghostty: theme = Rose Pine Moon
+  herdr:   appearance=dark
+  herdr-layout-tints: 232136
+  claude:  custom:rose-pine-moon
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/rose-pine-moon.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name rose-pine-moon
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme rose-pine-moon<CR>
+
+== nvim :colorscheme sonokai
+  state:   sonokai
+  ghostty: theme = Sonokai
+  herdr:   appearance=dark
+  herdr-layout-tints: 2c2e34
+  claude:  custom:sonokai
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/sonokai.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name sonokai
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme sonokai<CR>
+
+== nvim :colorscheme terafox
+  state:   terafox
+  ghostty: theme = Terafox
+  herdr:   appearance=dark
+  herdr-layout-tints: 152528
+  claude:  custom:terafox
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/terafox.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name terafox
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme terafox<CR>
+
+== nvim :colorscheme tokyonight
+  state:   tokyonight
+  ghostty: theme = TokyoNight
+  herdr:   appearance=dark
+  herdr-layout-tints: 1a1b26
+  claude:  custom:tokyonight
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/tokyonight.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name tokyonight
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme tokyonight<CR>
+
+== nvim :colorscheme tokyonight-day
+  state:   tokyonight-day
+  ghostty: theme = TokyoNight Day
+  herdr:   appearance=light
+  herdr-layout-tints: e1e2e7
+  claude:  custom:tokyonight-day
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/tokyonight-day.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name tokyonight-day
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme tokyonight-day<CR>
+
+== nvim :colorscheme tokyonight-storm
+  state:   tokyonight-storm
+  ghostty: theme = TokyoNight Storm
+  herdr:   appearance=dark
+  herdr-layout-tints: 24283b
+  claude:  custom:tokyonight-storm
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/tokyonight-storm.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name tokyonight-storm
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme tokyonight-storm<CR>
+
+== nvim :colorscheme habamax (not registered)
+  state:   tokyonight-storm
+  ghostty: theme = TokyoNight Storm
+  herdr:   appearance=dark
+  herdr-layout-tints: 24283b
+  claude:  custom:tokyonight-storm

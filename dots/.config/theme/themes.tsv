@@ -1,0 +1,49 @@
+# Theme registry: every name `theme` accepts, and where Ghostty gets its palette.
+#
+#   name      the one name used by every tool (nvim colorscheme, tmux/Herdr/Claude theme)
+#   ghostty   a Ghostty built-in theme, or a file in ghostty/.config/ghostty/themes/ (*.conf)
+#
+# Herdr and Claude palettes are generated from Ghostty's (task herdr-sync, task claude-themes).
+# tmux needs tmux/themes/<name>.conf and nvim a colorscheme <name>; `task theme:check`
+# lists any gaps under "theme coverage".
+#
+# name	ghostty
+ember	ember.conf
+ember-soft	ember-soft.conf
+ember-light	ember-light.conf
+everforest	Everforest Dark Hard
+everforest-dark-hard	Everforest Dark Hard
+everforest-dark-medium	Everforest Dark Med
+everforest-dark-soft	Everforest Dark Soft
+everforest-light-hard	Everforest Light Hard
+everforest-light-medium	Everforest Light Med
+everforest-light-soft	Everforest Light Soft
+nightfox	Nightfox
+dayfox	Dayfox
+dawnfox	Dawnfox
+duskfox	Duskfox
+nordfox	Nordfox
+terafox	Terafox
+carbonfox	Carbonfox
+evergarden	evergarden-fall.conf
+evergarden-fall	evergarden-fall.conf
+evergarden-winter	evergarden-winter.conf
+evergarden-spring	evergarden-spring.conf
+evergarden-summer	evergarden-summer.conf
+catppuccin-mocha	Catppuccin Mocha
+catppuccin-macchiato	Catppuccin Macchiato
+catppuccin-frappe	Catppuccin Frappe
+catppuccin-latte	Catppuccin Latte
+tokyonight	TokyoNight
+tokyonight-storm	TokyoNight Storm
+tokyonight-day	TokyoNight Day
+gruvbox-dark	Gruvbox Dark
+gruvbox-light	Gruvbox Light
+nord	Nord
+rose-pine	Rose Pine
+rose-pine-dawn	Rose Pine Dawn
+rose-pine-moon	Rose Pine Moon
+dracula	Dracula
+kanagawa	Kanagawa Wave
+miasma	Miasma
+sonokai	Sonokai
