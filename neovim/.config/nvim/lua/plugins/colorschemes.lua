@@ -43,7 +43,7 @@ return {
 		end,
 	},
 	{
-		"everviolet/nvim",
+		"evergardentheme/nvim",
 		name = "evergarden",
 		lazy = false,
 		priority = 1000,
@@ -74,6 +74,70 @@ return {
 		priority = 1000,
 		config = function()
 			vim.g.sonokai_transparent_background = 1
+		end,
+	},
+	{
+		"catppuccin/nvim",
+		name = "catppuccin",
+		lazy = false,
+		priority = 1000,
+		config = function()
+			require("catppuccin").setup({
+				transparent_background = true,
+			})
+		end,
+	},
+	{
+		"folke/tokyonight.nvim",
+		lazy = false,
+		priority = 1000,
+		config = function()
+			require("tokyonight").setup({
+				-- Plain "tokyonight" defaults to moon; Ghostty's TokyoNight is night
+				style = "night",
+				transparent = true,
+			})
+		end,
+	},
+	{
+		"rebelot/kanagawa.nvim",
+		lazy = false,
+		priority = 1000,
+		config = function()
+			require("kanagawa").setup({
+				transparent = true,
+			})
+		end,
+	},
+	{
+		"Mofiqul/dracula.nvim",
+		lazy = false,
+		priority = 1000,
+		config = function()
+			require("dracula").setup({
+				transparent_bg = true,
+			})
+		end,
+	},
+	{
+		"gbprod/nord.nvim",
+		lazy = false,
+		priority = 1000,
+		config = function()
+			require("nord").setup({
+				transparent = true,
+			})
+		end,
+	},
+	-- Only provides "gruvbox"; colors/gruvbox-{dark,light}.lua pin the background
+	{
+		"ellisonleao/gruvbox.nvim",
+		lazy = false,
+		priority = 1000,
+		config = function()
+			require("gruvbox").setup({
+				transparent_mode = true,
+			})
 		end,
 	},
 }
