@@ -4,6 +4,7 @@
 - `task` - Show available tasks (run `task --list` for the same)
 - `task install` - Install Homebrew packages from Brewfile
 - `task stow` - Stow all dotfiles using `stow --no-folding */`
+- `task test -- <path>` / `task restore` - Swap live symlinks to a worktree and back; read "Testing a worktree" in CLAUDE.md first (Herdr worktree paths, and a Herdr race that can leave every dotfile unlinked)
 - `gitleaks git --pre-commit --redact --staged --verbose --no-banner` - Check for secrets (via lefthook)
 - No traditional test suite - this is a dotfiles configuration repository
 

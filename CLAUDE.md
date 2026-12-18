@@ -27,6 +27,11 @@ Standalone scripts in `dots/.local/bin/` (not surfaced via task):
 - `wt-clean` - Interactive fzf picker to prune stale `*__worktrees/` dirs
 - `dots-restore` / `dots-status` / `dots-test` - Underlying scripts wrapped by `task`; share state via `dots-common.sh`
 
+### Testing a worktree
+- Bare names resolve only under `~/dotfiles__worktrees/<name>`. Herdr's worktrees live in `~/.herdr/worktrees/dotfiles/<name>`, so pass the full path: `task test -- ~/.herdr/worktrees/dotfiles/<name>`
+- `task test` already links Herdr mods; don't follow it with `task stow` (run from `~/dotfiles`, that re-links the main checkout)
+- **Herdr race:** the swap unstows then stows. If Herdr is running, it rewrites `~/.config/herdr-app/settings.json` and `keys.json` as real files the instant their links vanish, stow aborts on the conflict, and every dotfile is left unlinked. `task restore` has the same problem. Quit Herdr first, or if it already happened: replace each file with its link atomically (`ln -s <target> .f.tmp && mv -f .f.tmp f`), then rerun stow from the source and `dots_set_active` it
+
 ### Neovim
 - `nvim "+Lazy sync"` - Install/update all Neovim plugins
 - `:Lazy` - Open lazy.nvim plugin manager interface

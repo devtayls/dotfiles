@@ -227,6 +227,18 @@
                 "px": 36
               },
               "min": 36
+            },
+            {
+              "id": "spotify",
+              "type": "block",
+              "content": {
+                "mod": "spotify"
+              },
+              "size": {
+                "px": 200
+              },
+              "min": 72,
+              "max": 360
             }
           ],
           "divider": {
