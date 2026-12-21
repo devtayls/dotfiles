@@ -104,24 +104,28 @@ async function moveTerminal(cx, terminal, place, beforeKeep) {
 
 export default class TmuxBar extends View {
   init(_props, cx) {
-    this.tmux = {}; // theme name -> its tmux colours, or null when it has no tmux theme
+    this.tmux = { key: null, colors: null }; // the current theme's tmux colours, null when it has none
     this.scroll = ScrollHandle.new();
     this.revealed = null; // the active tab last scrolled into view
     cx.timer.every(20000, (cx) => cx.notify());
   }
 
   // Herdr's colours, overridden by the tmux theme of the same name once it has loaded.
+  // Keyed on Herdr's palette too: a generated theme (spotify) is rewritten under the same name.
   colors(cx) {
     const name = themeName();
-    if (name && !(name in this.tmux)) {
-      this.tmux[name] = null;
+    const base = theme();
+    // Palette only: theme() also carries status colours that may change on their own.
+    const key = name && [name, base.background, base.foreground, base.ansi1, base.ansi4].join(" ");
+    if (key && key !== this.tmux.key) {
+      this.tmux = { key, colors: null };
       cx.spawn(async (cx) => {
         const text = await readTextFile(`${home()}/.config/tmux/themes/${name}.conf`).catch(() => null);
-        this.tmux[name] = text ? parseTmuxTheme(text) : null;
+        if (this.tmux.key === key) this.tmux.colors = text ? parseTmuxTheme(text) : null;
         cx.notify();
       });
     }
-    return { ...theme(), ...(name ? this.tmux[name] : null) };
+    return { ...base, ...(key ? this.tmux.colors : null) };
   }
 
   togglePanel(child) {

@@ -62,6 +62,7 @@ dexter = "latest"
 claude = "latest"
 opencode = "latest"
 "github:dkarter/hwt" = "latest"
+"cargo:matugen" = "4.2.0"
 
 # =============================================================================
 # Settings

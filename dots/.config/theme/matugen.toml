@@ -1,0 +1,18 @@
+# matugen config for spotify-theme (dots/.local/bin/spotify-theme), which runs
+# matugen with --dry-run and writes every tool's theme itself.
+[config]
+# No network check on every track change
+version_check = false
+
+# The six ANSI hues. Plain strings are harmonized toward the cover's source
+# colour (hue shifted up to 15°), so each stays recognisable but leans its way.
+[config.custom_colors]
+red = "#e5484d"
+green = "#46a758"
+yellow = "#e2b93b"
+blue = "#3e63dd"
+magenta = "#ab4aba"
+cyan = "#12a594"
+
+# Required by matugen even though spotify-theme renders nothing through it
+[templates]

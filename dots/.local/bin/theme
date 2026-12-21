@@ -8,12 +8,13 @@ REGISTRY="$HOME/.config/theme/themes.tsv"
 
 usage() {
     cat <<EOF
-usage: theme [<name>|list|current]
+usage: theme [<name>|list|current|colors [<name>]]
 
   theme <name>   switch theme in nvim, tmux, ghostty, and the Herdr app
   theme          show current theme and usage
   theme current  print current theme name
   theme list     list available themes
+  theme colors   print a theme's palette (default: current) as swatches
 
 Names are passed through unchanged; every tool knows the same names
 (e.g. evergarden = evergarden-fall, nvim's default variant).
@@ -34,6 +35,34 @@ case "${1:-}" in
         ;;
     current)
         cat "$STATE_FILE" 2>/dev/null
+        ;;
+    colors|colours)
+        NAME="${2:-$(cat "$STATE_FILE" 2>/dev/null)}"
+        # Herdr's JSON: every registered theme has one (sync-themes.py), spotify included
+        FILE="$HOME/.config/herdr-app/themes/$NAME.json"
+        if [ -z "$NAME" ] || [ ! -f "$FILE" ]; then
+            echo "theme: no palette for '${NAME:-(unset)}' at $FILE (run: task herdr-sync)" >&2
+            exit 1
+        fi
+        # Swatches only on a terminal; piped, it's plain "role hex" lines
+        # (tested here: inside $(...) stdout is always a pipe)
+        TTY=; [ -t 1 ] && TTY=tty
+        python3 -I - "$NAME" "$FILE" "$TTY" <<'PY'
+import json, sys
+name, path, tty = sys.argv[1], sys.argv[2], sys.argv[3] == "tty"
+t = json.load(open(path))
+hues = ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"]
+rows = [(k, t[k]) for k in ("background", "foreground", "selection", "cursor") if k in t]
+rows += [(f"{'bright ' if i > 7 else ''}{hues[i % 8]} ({i})", c) for i, c in enumerate(t.get("ansi", []))]
+
+def swatch(hex_):
+    r, g, b = (int(hex_[i:i + 2], 16) for i in (1, 3, 5))
+    return f"\033[48;2;{r};{g};{b}m      \033[0m  "
+
+print(name)
+for role, c in rows:
+    print(f"  {swatch(c) if tty else ''}{role:<20} {c}")
+PY
         ;;
     *)
         NAME="$1"

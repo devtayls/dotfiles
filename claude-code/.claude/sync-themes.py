@@ -6,7 +6,7 @@ registry's Ghostty palettes by herdr-app's sync-themes.py) becomes
 ~/.claude/themes/<name>.json, so `/theme` lists the same names as `theme list`.
 Run herdr-sync first after adding a theme to the registry.
 
-Usage: sync-themes.py [--dry-run]
+Usage: sync-themes.py [--dry-run] [name ...]   (names: only those themes)
 """
 import json
 import pathlib
@@ -112,11 +112,14 @@ def convert(name, h):
 
 def main():
     dry_run = "--dry-run" in sys.argv
+    only = {a for a in sys.argv[1:] if not a.startswith("--")}
     if not dry_run:
         CLAUDE_THEMES.mkdir(parents=True, exist_ok=True)
     failed = 0
     for path in sorted(HERDR_THEMES.glob("*.json")):
         name = path.stem
+        if only and name not in only:
+            continue
         try:
             theme = convert(name, json.loads(path.read_text()))
         except (KeyError, IndexError, ValueError) as e:

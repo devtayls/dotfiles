@@ -6,7 +6,7 @@ becomes ~/.config/herdr-app/themes/<name>.json, so `theme <name>` resolves the
 same palette in Ghostty and Herdr. Themes in that folder that aren't in the
 registry (e.g. a hand-made everforest-light.json) are left alone.
 
-Usage: sync-themes.py [--dry-run]
+Usage: sync-themes.py [--dry-run] [name ...]   (names: only those themes)
 """
 import json
 import pathlib
@@ -53,9 +53,12 @@ def convert(path):
 
 def main():
     dry_run = "--dry-run" in sys.argv
+    only = {a for a in sys.argv[1:] if not a.startswith("--")}
     HERDR_THEMES.mkdir(parents=True, exist_ok=True)
     failed = 0
     for name, path in sorted(ghostty_mapping().items()):
+        if only and name not in only:
+            continue
         if not path.exists():
             print(f"skip {name}: {path} not found")
             continue

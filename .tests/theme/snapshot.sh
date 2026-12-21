@@ -20,6 +20,9 @@ DOTFILES="$(cd "$HERE/../.." && pwd)"
 GOLDEN="$HERE/snapshot.txt"
 REAL_NVIM="$(command -v nvim)"
 REAL_LAZY="$HOME/.local/share/nvim/lazy"
+# The real binary, not mise's shim: in the sandbox $HOME mise hasn't trusted any config
+MATUGEN="$(mise which matugen)"
+export MATUGEN
 
 # Short path: the fake nvim socket must fit macOS's 104-byte sun_path limit
 SANDBOX="$(mktemp -d /tmp/theme-snap.XXXXXX)"
@@ -65,11 +68,28 @@ python3 -I -c 'import socket,sys; socket.socket(socket.AF_UNIX).bind(sys.argv[1]
 normalize() { sed -e "s#/private$SANDBOX#<SANDBOX>#g" -e "s#$SANDBOX#<SANDBOX>#g"; }
 
 # --- build chain ----------------------------------------------------------------
+# A synthetic 64x64 "album cover" (four colour blocks), made here so no artwork
+# lives in the repo; deterministic, so matugen's output is too.
+fixture_cover() {
+    python3 -I - "$1" <<'EOF'
+import struct, sys, zlib
+W = H = 64
+blocks = [(0x1f, 0x4e, 0x5f), (0xe0, 0x7a, 0x3a), (0xf2, 0xe6, 0xc9), (0x22, 0x2a, 0x44)]
+rows = b"".join(b"\0" + b"".join(bytes(blocks[(y >= H // 2) * 2 + (x >= W // 2)]) for x in range(W)) for y in range(H))
+chunk = lambda t, d: struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d))
+png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", W, H, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b"")
+open(sys.argv[1], "wb").write(png)
+EOF
+}
+
 build() {
     echo "== build: herdr-app/sync-themes.py"
     "$HOME/.config/herdr-app/sync-themes.py" || echo "exit $?"
     echo "== build: claude-code/sync-themes.py"
     "$HOME/.claude/sync-themes.py" || echo "exit $?"
+    echo "== build: spotify-theme (fixture cover)"
+    fixture_cover "$SANDBOX/cover.png"
+    "$HOME/.local/bin/spotify-theme" --no-apply "$SANDBOX/cover.png" || echo "exit $?"
     echo "== generated palettes (sha256/12)"
     for f in "$HOME"/.config/herdr-app/themes/*.json "$HOME"/.claude/themes/*.json; do
         printf '%s %s\n' "$(shasum -a 256 "$f" | cut -c1-12)" "${f#"$HOME"/}"
@@ -193,6 +213,9 @@ run() {
     echo
     echo "== theme list"
     "$HOME/.local/bin/theme" list
+    echo
+    echo "== theme colors ember"
+    "$HOME/.local/bin/theme" colors ember
 
     while read -r name; do
         echo

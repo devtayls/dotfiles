@@ -47,3 +47,5 @@ dracula	Dracula
 kanagawa	Kanagawa Wave
 miasma	Miasma
 sonokai	Sonokai
+# Generated from the playing album cover by spotify-theme (Herdr spotify mod); not in dotfiles
+spotify	spotify.conf

@@ -5,6 +5,7 @@ import { v_flex } from "gpui-base";
 import { exec, theme, home, layout, window, run, readTextFile } from "herdr";
 
 const POLL_MS = 3000;
+const HIDDEN_EVERY = 3; // polls while the window is hidden: every 3rd tick
 const BLOCK = 200; // fallback until the layout reports the block's px
 const MARGIN = 6;
 const SIDEBAR_BORDER = 1;
@@ -27,10 +28,16 @@ end tell`;
 
 // Album art is cached under data/spotify/ (image() only reads below ~/.config/herdr-app),
 // named by track id so a new track never shows the last one's cover.
+// Then it regenerates the `spotify` theme from the cover, which re-applies itself only while
+// `spotify` is the current theme (dots/.local/bin/spotify-theme); its errors go to its log.
 const CACHE_ARTWORK = `dir="$1"; id="$2"; url="$3"; f="$dir/$id.jpg"
 mkdir -p "$dir"
-[ -s "$f" ] || { curl -fsSL --max-time 5 -o "$f.tmp" "$url" && mv "$f.tmp" "$f"; }
-find "$dir" -name '*.jpg' ! -name "$id.jpg" -delete`;
+[ -s "$f" ] || { curl -fsSL --max-time 5 -o "$f.tmp" "$url" && mv "$f.tmp" "$f"; } || exit
+find "$dir" -name '*.jpg' ! -name "$id.jpg" -delete
+retheme="$HOME/.local/bin/spotify-theme"; log="$HOME/.local/state/theme/spotify-theme.log"
+[ -x "$retheme" ] || exit 0
+mkdir -p "\${log%/*}"; echo "$(date '+%F %T') mod: $id" >> "$log"
+"$retheme" "$f" >/dev/null 2>>"$log" || true`;
 
 const HINTS = {
   closed: "Spotify closed · click to open",
@@ -135,9 +142,12 @@ export default class Spotify extends View {
     this.barKey = null;
     this.drag = null; // { y, moved, target }: a press on the card, until release
     this.windowHeight = null;
+    this.ticks = 0;
     this.poll(cx);
+    // Hidden, the card isn't seen but the `spotify` theme still follows the cover, so
+    // keep asking, just less often.
     cx.timer.every(POLL_MS, (cx) => {
-      if (window()?.visible !== false) this.poll(cx);
+      if (window()?.visible !== false || ++this.ticks % HIDDEN_EVERY === 0) this.poll(cx);
     });
   }
 
@@ -163,7 +173,7 @@ export default class Spotify extends View {
     const key = track.id.replace(/\W/g, "_");
     this.art = { id: track.id, path: null };
     cx.spawn(async (cx) => {
-      const r = await exec("bash", ["-c", CACHE_ARTWORK, "spotify", `${home()}/.config/herdr-app/data/spotify`, key, track.artUrl]);
+      const r = await exec("bash", ["-c", CACHE_ARTWORK, "spotify", `${home()}/.config/herdr-app/data/spotify`, key, track.artUrl], { timeout: 30000 });
       if (r.code === 0 && this.art?.id === track.id) this.art.path = `data/spotify/${key}.jpg`;
       cx.notify();
     });

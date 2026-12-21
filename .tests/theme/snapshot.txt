@@ -34,6 +34,7 @@ rose-pine <- Rose Pine
 rose-pine-dawn <- Rose Pine Dawn
 rose-pine-moon <- Rose Pine Moon
 sonokai <- Sonokai
+skip spotify: <SANDBOX>/home/.config/ghostty/themes/spotify.conf not found
 terafox <- Terafox
 tokyonight <- TokyoNight
 tokyonight-day <- TokyoNight Day
@@ -78,6 +79,8 @@ terafox (dark) accent #ad5c7c
 tokyonight-day (light) accent #3760bf
 tokyonight-storm (dark) accent #bb9af7
 tokyonight (dark) accent #bb9af7
+== build: spotify-theme (fixture cover)
+spotify: cover.png source=#e07a3a bg=#1a120d accent=#ffb68e
 == generated palettes (sha256/12)
 7e7ab62ece55 .config/herdr-app/themes/carbonfox.json
 bf6cde191a10 .config/herdr-app/themes/catppuccin-frappe.json
@@ -114,6 +117,7 @@ ca23894e0dac .config/herdr-app/themes/rose-pine-dawn.json
 2be0f3807d8b .config/herdr-app/themes/rose-pine-moon.json
 24236591db45 .config/herdr-app/themes/rose-pine.json
 44036c81b4f6 .config/herdr-app/themes/sonokai.json
+2628903d9bb5 .config/herdr-app/themes/spotify.json
 a6700acde1cb .config/herdr-app/themes/terafox.json
 adaa89663de6 .config/herdr-app/themes/tokyonight-day.json
 c525c18c69a1 .config/herdr-app/themes/tokyonight-storm.json
@@ -153,6 +157,7 @@ fff50e92f7eb .claude/themes/rose-pine-dawn.json
 4a64acd076e9 .claude/themes/rose-pine-moon.json
 f2b5d20a2fe0 .claude/themes/rose-pine.json
 eba1601c09dc .claude/themes/sonokai.json
+fe1988b8eaad .claude/themes/spotify.json
 1ac41ec2f7f5 .claude/themes/terafox.json
 0e991347e581 .claude/themes/tokyonight-day.json
 d81ebdc447b7 .claude/themes/tokyonight-storm.json
@@ -195,6 +200,7 @@ rose-pine
 rose-pine-dawn
 rose-pine-moon
 sonokai
+spotify
 terafox
 tokyonight
 tokyonight-day
@@ -202,6 +208,7 @@ tokyonight-storm
 
 == theme coverage (gaps only)
 does-not-exist: missing registry ghostty tmux nvim herdr claude
+spotify: missing nvim
 
 == theme list
 ember
@@ -243,6 +250,30 @@ dracula
 kanagawa
 miasma
 sonokai
+spotify
+
+== theme colors ember
+ember
+  background           #1c1b19
+  foreground           #d8d0c0
+  selection            #3e3c38
+  cursor               #e08060
+  black (0)            #1c1b19
+  red (1)              #e08060
+  green (2)            #8a9868
+  yellow (3)           #c8b468
+  blue (4)             #7890a0
+  magenta (5)          #b07878
+  cyan (6)             #80a090
+  white (7)            #d8d0c0
+  bright black (8)     #1c1b19
+  bright red (9)       #e08060
+  bright green (10)    #8a9868
+  bright yellow (11)   #c8b468
+  bright blue (12)     #7890a0
+  bright magenta (13)  #b07878
+  bright cyan (14)     #80a090
+  bright white (15)    #d8d0c0
 
 == theme carbonfox
   out:     switched to: carbonfox
@@ -811,6 +842,22 @@ sonokai
   call:    killall -USR2 ghostty
   call:    herdr-app do app.theme --name sonokai
   call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme sonokai<CR>
+
+== theme spotify
+  out:     switched to: spotify
+  state:   spotify
+  ghostty: theme = <SANDBOX>/home/.config/ghostty/themes/spotify.conf
+  herdr:   appearance=dark
+  herdr-layout-tints: 1a120d
+  claude:  custom:spotify
+  call:    tmux info
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/_reset.conf
+  call:    tmux source-file <SANDBOX>/home/.config/tmux/themes/spotify.conf
+  call:    tmux refresh-client -S
+  call:    pgrep -q ghostty
+  call:    killall -USR2 ghostty
+  call:    herdr-app do app.theme --name spotify
+  call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme spotify<CR>
 
 == theme terafox
   out:     switched to: terafox
@@ -1416,6 +1463,15 @@ sonokai
   call:    killall -USR2 ghostty
   call:    herdr-app do app.theme --name sonokai
   call:    nvim --server <SANDBOX>/tmp/nvim.taylorpine/x/nvim.1.0 --remote-send <C-\><C-n>:colorscheme sonokai<CR>
+
+== nvim :colorscheme spotify
+  nvim:    Error in command line:
+  nvim:    E185: Cannot find color scheme 'spotify'
+  state:   sonokai
+  ghostty: theme = Sonokai
+  herdr:   appearance=dark
+  herdr-layout-tints: 2c2e34
+  claude:  custom:sonokai
 
 == nvim :colorscheme terafox
   state:   terafox
