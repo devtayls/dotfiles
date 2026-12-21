@@ -18,6 +18,7 @@ REGISTRY = HOME / ".config/theme/themes.tsv"
 GHOSTTY_CUSTOM = HOME / ".config/ghostty/themes"
 GHOSTTY_BUILTIN = pathlib.Path("/Applications/Ghostty.app/Contents/Resources/ghostty/themes")
 HERDR_THEMES = HOME / ".config/herdr-app/themes"
+TMUX_THEMES = HOME / ".config/tmux/themes"
 
 HEX = r"(#[0-9a-fA-F]{6})"
 
@@ -31,6 +32,17 @@ def ghostty_mapping():
         # *.conf is one of our files; anything else is a Ghostty built-in
         mapping[name] = (GHOSTTY_CUSTOM if ghostty.endswith(".conf") else GHOSTTY_BUILTIN) / ghostty
     return mapping
+
+
+def tmux_accent(name):
+    """The tmux status bar's accent (status-left's bg/fg, as the tmux-bar mod reads it), so
+    Herdr's `accent` (focus borders, highlights) matches the bar. Herdr otherwise derives it
+    from ANSI blue."""
+    conf = TMUX_THEMES / f"{name}.conf"
+    if not conf.exists():
+        return None
+    m = re.search(r'^set -g status-left "#\[bg=(#[0-9a-fA-F]{6}),fg=(#[0-9a-fA-F]{6})', conf.read_text(), re.M)
+    return m and {"accent": m[1].lower(), "accent_foreground": m[2].lower()}
 
 
 def convert(path):
@@ -64,6 +76,8 @@ def main():
             continue
         try:
             theme = convert(path)
+            if colors := tmux_accent(name):
+                theme["colors"] = colors
         except (KeyError, IndexError) as e:
             print(f"skip {name}: {path.name} is missing {e}")
             failed += 1
